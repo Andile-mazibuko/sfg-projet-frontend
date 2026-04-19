@@ -5,10 +5,12 @@
         </div>
         <div class="section form-section">
             <div class="form-container">
-                <h2>
-                    Login
+                <h2 >
+                    {{ 
+                        showLoginForm ? 'Login' : 'Create an account'
+                    }}
                 </h2>
-                <form [formGroup]="logInformGroup"action="">
+                <form *ngIf="showLoginForm" [formGroup]="logInformGroup" (ngSubmit)="userLogin()">
                     <mat-form-field appearance="outline">
                         <mat-label>Username</mat-label>
                         <input matInput placeholder="Enter your username" formControlName="username">
@@ -33,10 +35,53 @@
                      <button mat-raised-button> 
                         <div  class="create-account">
                             <img src="assets/images/google.svg" alt=""> 
-                        <span>Create new Account</span>
+                        <span>Continue with google</span>
                         </div>
-                        
                     </button>
+
+                    <button mat-button class="create-account-btn" (click)="showCreateAccountForm()">Create Accout</button>
+                </form>
+                
+                <form *ngIf="!showLoginForm" [formGroup]="signUpformGroup" (ngSubmit)="createUserAccount()" class="sign-up ">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Full Name</mat-label>
+                            <input matInput placeholder="Enter your first name" formControlName="fullName">
+                            <mat-icon matPrefix>person</mat-icon>
+                        </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Email</mat-label>
+                        <input matInput placeholder="Enter your email" formControlName="email">
+                        <mat-icon matPrefix>mail</mat-icon>
+                    </mat-form-field>
+                     <mat-form-field appearance="outline">
+                        <mat-label>Role</mat-label>
+                        <mat-select formControlName="role" placeholder="Select your role">
+                            <mat-option value="PM">Project Manager</mat-option>
+                            <mat-option value="dev">Developer</mat-option>
+                            <mat-option value="BA">Business Analyst</mat-option>
+                            <mat-option value="Designer">Designer</mat-option>
+                        </mat-select>
+                        <mat-icon matPrefix>group</mat-icon>
+                    </mat-form-field>
+                    
+                    <mat-form-field appearance="outline">
+                        <mat-label>Password</mat-label>
+                        <input matInput type="password" placeholder="Enter your password" formControlName="password">
+                        <mat-icon matPrefix>lock</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Confirm Password</mat-label>
+                        <input matInput type="password" placeholder="Confirm your password" formControlName="confirmPassword">
+                        <mat-icon matPrefix>lock</mat-icon>
+                    </mat-form-field>
+
+                    <button mat-raised-button color="primary">Create Account</button>
+                    <div class="hv-account">
+                        <span>Already have an account?</span>
+                        <button mat-button class="create-account-btn" (click)="showCreateAccountForm()">Login</button>
+                    </div>
                 </form>
                 
             </div>
