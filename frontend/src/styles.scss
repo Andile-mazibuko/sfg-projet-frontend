@@ -10,6 +10,7 @@
   --tab-bg: #f1f5f9;
   --tab-active: #ffffff;
   --code-bg: #f1f5f9;
+  --bg-gradient: linear-gradient(145deg, #bbc6e9, #ffffff);
 }
 body.dark {
   --bg: #0f172a;
@@ -22,10 +23,12 @@ body.dark {
   --tab-bg: #334155;
   --tab-active: #1e293b;
   --code-bg: #0f172a;
+  --bg-gradient: linear-gradient(135deg, #1e293b, #0f172a);
 }
 body {
   font-family: "Inter", sans-serif;
-  background: var(--bg);
+  // background: var(--bg);
+  background: var(--bg-gradient);
   color: var(--text);
   margin: 0;
   padding: 20px;

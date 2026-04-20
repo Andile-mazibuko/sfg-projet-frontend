@@ -10,6 +10,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
+import { AuthService } from '../../services/auth.service';
+import { UserLogin } from '../../models/user';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -32,12 +34,13 @@ export class LoginComponent implements OnInit {
   logInformGroup! : FormGroup;
   signUpformGroup! : FormGroup;
   showLoginForm: boolean = true;
+  userToLogin!: UserLogin;
 
-  constructor(private snackBar : MatSnackBar) { }
+  constructor(private auth: AuthService, private snackBar : MatSnackBar) { }
   ngOnInit(): void {
     
     this.logInformGroup = new FormGroup({
-      username: new FormControl('', Validators.required),
+      email: new FormControl('', [Validators.required,Validators.email]),
       password: new FormControl('', Validators.required),
       keepLoggedIn: new FormControl(true)
     });
@@ -51,7 +54,21 @@ export class LoginComponent implements OnInit {
     });
   }
   userLogin(): void {
-      console.log(this.logInformGroup.value);
+  
+      this.userToLogin = this.logInformGroup.value;
+     
+      this.auth.login(this.userToLogin).subscribe({
+        next: (response) => {
+          if(response && response.error){
+            this.snackBar.open(response.error, 'Close', {
+              duration: 2000,
+              horizontalPosition: 'center',
+              verticalPosition: 'bottom',
+            });
+          }
+  
+        }
+      });
   }
   createUserAccount(): void {
     console.log(this.signUpformGroup.value);
@@ -65,6 +82,19 @@ export class LoginComponent implements OnInit {
         verticalPosition: 'bottom',
       });
       return;
+    }else{
+
+      this.auth.createAccount(this.signUpformGroup.value).subscribe({
+        next: (response) => {
+          if(response && response.error){
+            this.snackBar.open(response.error, 'Close', {
+              duration: 2000,
+              horizontalPosition: 'center',
+              verticalPosition: 'bottom',
+            });
+          }
+        }
+      });
     }
 
   }

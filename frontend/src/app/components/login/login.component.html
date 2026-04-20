@@ -1,7 +1,12 @@
 <div class="container">
     <div class="body-container">
-        <div class="section">
-           
+        <div class="section hero-section">
+           <h1>Agile Async </h1>
+           <h2>AI-Powered BRD to Agile Generator</h2>
+           <p>Convert business requirements into user stories, test cases and sprint plans instantly</p>
+           <div class="image-container">
+            <!-- <img src="assets/images/presentation.png" alt=""> -->
+           </div>
         </div>
         <div class="section form-section">
             <div class="form-container">
@@ -13,7 +18,7 @@
                 <form *ngIf="showLoginForm" [formGroup]="logInformGroup" (ngSubmit)="userLogin()">
                     <mat-form-field appearance="outline">
                         <mat-label>Username</mat-label>
-                        <input matInput placeholder="Enter your username" formControlName="username">
+                        <input matInput placeholder="Enter your username" formControlName="email">
                         <mat-icon matPrefix>mail</mat-icon>
                     </mat-form-field>
 

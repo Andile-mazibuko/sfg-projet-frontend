@@ -140,3 +140,28 @@ img {
         text-align: right !important;
     }
 }
+.hero-section{
+    width: 60% !important;
+    padding: 0 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    h1{
+        font-size: 40px;
+        font-style: bold;
+    }
+
+
+}
+.image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  img{
+    width: 20%;
+    height: auto;
+  }
+}
+
+
