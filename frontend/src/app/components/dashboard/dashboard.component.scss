@@ -55,3 +55,51 @@ p {
     }
   }
 }
+
+
+.brd-details{
+    margin-top: 20px;
+    background-color: var(--bg);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    .pdf-upload{
+        min-height: 200px;
+        max-width: 200px;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        background-color: var(--tab-bg);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        .file-content{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            mat-icon{
+                font-size: 40px;
+                height: 70%;
+                width: 100%;
+                color: var(--text-secondary) !important;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                // color: var(--accent) !important;
+            }
+            p{
+                color: var(--text-secondary);
+                font-style: italic;
+                margin: 0 !important;
+
+                width: 100%;
+            }
+        }
+    }
+    h2{
+        margin: 0 !important;
+        font-weight: 500;
+    }
+}

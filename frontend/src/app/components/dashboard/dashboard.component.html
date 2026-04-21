@@ -14,4 +14,20 @@
         </div>
     </div>
 
+    <div class="brd-details">
+        <div class="pdf">
+            <h2>Upload BRD</h2>
+            <div class="pdf-upload">
+                <div class="file-content">
+                    <mat-icon>description</mat-icon>
+                    <p>{{ fileName ? fileName: "No file chosen yet" }}</p>
+                </div>
+            <input type="file" accept="application/pdf" mat-raised-button color="primary" #fileInput hidden (change)="onFileSelected($event)">
+            <button mat-raised-button color="primary" (click)="fileInput.click()">Choose File</button>
+            
+        </div>
+        </div>
+        
+    </div>
+
 </div>

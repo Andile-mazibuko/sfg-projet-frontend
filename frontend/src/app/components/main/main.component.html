@@ -12,14 +12,16 @@
         <!-- <mat-divider></mat-divider> -->
 
         <div class="nav-items">
-            <button *ngFor="let item of menuItems" class="nav-item">
-                <mat-icon>{{item.icon}}</mat-icon>
-                <h3>{{item.label}}</h3>
-            </button>
+            <ng-container *ngFor="let item of menuItems">
+                <button class="nav-item" [class.active]="item.isActive" (click)="navigateTo(item.route)">
+                    <mat-icon>{{item.icon}}</mat-icon>
+                    <h3>{{item.label}}</h3>
+                </button>
+            </ng-container>
         </div>
         <mat-divider></mat-divider>
         <div class="log-out">
-            <button mat-button color="warn">
+            <button mat-button color="warn" (click)="logOut()">
                  Log out
                 <mat-icon>
                     directions_run
@@ -40,8 +42,8 @@
                 <span>{{ user.userName.split(" ")[0].charAt(0).toUpperCase() + user.userName.split(" ")[1].charAt(0).toUpperCase() }}</span>
             </div>
             <div class="credentials">
-                <span>{{ user.userName }}</span>
-                <p>{{ user.role }}</p>
+                <span>{{ user.userName || "User" }}</span>
+                <p>{{ user.role  || ""}}</p>
             </div>
             <button mat-button>
                 <mat-icon>keyboard_arrow_down</mat-icon>

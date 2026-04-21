@@ -52,11 +52,11 @@
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        height: 7%;
+        height: 9%;
         border: none;
         background-color: transparent;
         color: var(--text);
-        margin-top: 15px ;
+        margin-top: 5px ;
         cursor: pointer;
         
         h3{
@@ -65,7 +65,16 @@
             font-size: 15px;
             font-weight: 500;
         }
-        // font-size: 16px;
+        
+    }
+    .nav-item.active, .nav-item:hover{
+        background-color: #009da87c;
+        border-radius: 6px;
+        // color: #ffffff;
+        mat-icon, h3{
+            color: #ffffff;
+        }
+        
     }
 }
 .log-out{

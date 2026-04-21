@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import {MatBadgeModule} from '@angular/material/badge';
-import { RouterOutlet } from "@angular/router";
+import { Router, RouterOutlet } from "@angular/router";
 @Component({
   selector: 'app-main',
   standalone: true,
@@ -18,24 +18,34 @@ export class MainComponent implements OnInit {
 
   user = JSON.parse(sessionStorage.getItem('user') || 'null');
   menuItems = [
-    { label: 'Dashboard', route: '/dashboard', icon: 'home' },
-    { label: 'Documents', route: '/Document', icon: 'article' },
-    { label: 'User Stories', route: '/user-stories', icon: 'calendar_today' },
-    { label: 'Settings', route: '/settings', icon: 'settings'},
-    { label: 'Sprints', route: '/sprints', icon: 'calendar_month'},
-    { label: 'Reports', route: '/report', icon: 'settings'},
-    { label: 'Test Cases', route: '/test-cases', icon: 'biotech'},
-    { label: 'Analytics', route: '/analytics', icon: 'analytics'},
+    { label: 'Dashboard', route: '/dashboard', icon: 'home', isActive: true },
+    { label: 'Documents', route: '/Document', icon: 'article', isActive: false },
+    { label: 'User Stories', route: '/user-stories', icon: 'calendar_today', isActive: false },
+    { label: 'Sprints', route: '/sprints', icon: 'calendar_month', isActive: false },
+    { label: 'Reports', route: '/report', icon: 'auto_stories', isActive: false },
+    { label: 'Test Cases', route: '/test-cases', icon: 'biotech', isActive: false },
+    { label: 'Analytics', route: '/analytics', icon: 'analytics', isActive: false },
+    { label: 'Settings', route: '/settings', icon: 'settings', isActive: false },
     // { label: 'Reports', route: '/settings', icon: 'settings'},
     // { label: 'Settings', route: '/settings', icon: 'settings'},
 
     
   ];
 
+  constructor(private router: Router) { }
   ngOnInit(): void {
     console.log('Auth User in MainComponent:', JSON.parse(sessionStorage.getItem('user') || 'null'));
 
   }
-  
+  logOut(): void {
+    sessionStorage.removeItem('user');
+    this.router.navigate(['/login']);
+  }
+  navigateTo(route: string): void {
+    this.router.navigate([route]);
+    this.menuItems.forEach(item => {
+      item.isActive = (item.route === route);
+    });
+  }
 
 }

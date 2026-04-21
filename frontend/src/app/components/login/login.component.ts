@@ -95,6 +95,9 @@ export class LoginComponent implements OnInit {
               horizontalPosition: 'center',
               verticalPosition: 'bottom',
             });
+          }else if(response && response.user){
+            this.auth.saveSession('user', response.user);
+            this.router.navigate(['/main']);
           }
         }
       });
