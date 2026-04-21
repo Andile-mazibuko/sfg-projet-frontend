@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
 import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import { AuthService } from '../../services/auth.service';
 import { UserLogin } from '../../models/user';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -36,7 +37,7 @@ export class LoginComponent implements OnInit {
   showLoginForm: boolean = true;
   userToLogin!: UserLogin;
 
-  constructor(private auth: AuthService, private snackBar : MatSnackBar) { }
+  constructor(private auth: AuthService, private snackBar : MatSnackBar, private router: Router) { }
   ngOnInit(): void {
     
     this.logInformGroup = new FormGroup({
@@ -65,8 +66,10 @@ export class LoginComponent implements OnInit {
               horizontalPosition: 'center',
               verticalPosition: 'bottom',
             });
+          }else if(response && response.user){
+            this.auth.saveSession('user', response.user);
+            this.router.navigate(['/main']);
           }
-  
         }
       });
   }

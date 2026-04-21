@@ -1,7 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 :root {
   --bg: #ffffff;
-  --surface: #f8fafc;
+  --surface: #f5f7fb;
   --text: #0f172a;
   --text-secondary: #475569;
   --border: #e2e8f0;
@@ -10,7 +10,7 @@
   --tab-bg: #f1f5f9;
   --tab-active: #ffffff;
   --code-bg: #f1f5f9;
-  --bg-gradient: linear-gradient(145deg, #bbc6e9, #ffffff);
+  --bg-gradient: linear-gradient(135deg, #d6def7, #ffffff);
 }
 body.dark {
   --bg: #0f172a;
@@ -27,12 +27,19 @@ body.dark {
 }
 body {
   font-family: "Inter", sans-serif;
-  // background: var(--bg);
-  background: var(--bg-gradient);
+  background: var(--bg);
+  // background: var(--bg-gradient);
   color: var(--text);
   margin: 0;
   padding: 20px;
 }
-
+.container{
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background-color: var(--surface);
+}
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

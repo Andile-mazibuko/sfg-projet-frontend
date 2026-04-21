@@ -1,1 +1,55 @@
-<p>main works!</p>
+<div class="container">
+    <div class="side-nav">
+        <div class="logo-area">
+            <div class="logo-init">
+                AS
+            </div>
+            <h1 class="logo-name">
+                Agile Sync
+            </h1>   
+        </div>
+
+        <!-- <mat-divider></mat-divider> -->
+
+        <div class="nav-items">
+            <button *ngFor="let item of menuItems" class="nav-item">
+                <mat-icon>{{item.icon}}</mat-icon>
+                <h3>{{item.label}}</h3>
+            </button>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="log-out">
+            <button mat-button color="warn">
+                 Log out
+                <mat-icon>
+                    directions_run
+                </mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <div class="top-area">
+        <div class="profile">
+            <button class="notifications">
+                <mat-icon matBadge="3">notifications</mat-icon>
+            </button>
+            <button class="notifications">
+                <mat-icon>bedtime</mat-icon>
+            </button>
+            <div class="image-container">
+                <span>{{ user.userName.split(" ")[0].charAt(0).toUpperCase() + user.userName.split(" ")[1].charAt(0).toUpperCase() }}</span>
+            </div>
+            <div class="credentials">
+                <span>{{ user.userName }}</span>
+                <p>{{ user.role }}</p>
+            </div>
+            <button mat-button>
+                <mat-icon>keyboard_arrow_down</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="main-area">
+        <router-outlet></router-outlet>
+    </div>
+
+</div>

@@ -30,4 +30,8 @@ export class AuthService {
     return this.http.post(`${this.url}/user/create-account`, body);
   }
 
+  saveSession(key: string, data: any ): void {
+    sessionStorage.setItem(key, JSON.stringify(data));
+  } 
+
 }

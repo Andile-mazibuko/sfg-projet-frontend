@@ -1,0 +1,17 @@
+<div class="router-container">
+    <h1>For You</h1>
+    <p>Here's what's happening with your Agile Artifacts today</p>
+    <div class="cards-container">
+        <div class="card" *ngFor="let item of sampleData">
+                <div class="icon" [style.backgroundColor]="item.bg">
+                <mat-icon [style.color]="item.iconColor" >{{item.icon}}</mat-icon>
+            </div>
+            
+            <div class="text-area">
+                <p>{{item.name}}</p>
+                <h2>{{item.value}}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
