@@ -19,13 +19,33 @@
             <h2>Upload BRD</h2>
             <div class="pdf-upload">
                 <div class="file-content">
-                    <mat-icon>description</mat-icon>
+                    <mat-icon>cloud_upload</mat-icon>
                     <p>{{ fileName ? fileName: "No file chosen yet" }}</p>
                 </div>
             <input type="file" accept="application/pdf" mat-raised-button color="primary" #fileInput hidden (change)="onFileSelected($event)">
-            <button mat-raised-button color="primary" (click)="fileInput.click()">Choose File</button>
+            <button mat-raised-button (click)="fileInput.click()">Choose File</button>
             
         </div>
+        </div>
+
+        <div class="doc-info">
+            <h2>Processing Status</h2>
+            <div class="info">
+                <div class="doc-cont">
+                    <div class="doc-image">
+                        <img src="assets/images/pdf2-svgrepo-com.svg" alt="">
+                    </div>
+                </div>
+                <div class="doc-details">
+                    <div class="doc">
+                        <h3>{{ fileName || "No Document Uploaded" }}</h3>
+                        <span>Uploaded: 22-May-2026 08:00...</span>
+                        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+                    </div>
+                </div>
+
+            </div>
+            
         </div>
         
     </div>
