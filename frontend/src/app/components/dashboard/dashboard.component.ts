@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { DocService } from '../../services/doc.service';
 import {MatStepperModule} from '@angular/material/stepper';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,7 +16,9 @@ import {MatStepperModule} from '@angular/material/stepper';
 })
 export class DashboardComponent implements OnInit {
 
-  fileName!: string;
+  fileName! : string;
+  uploadedFile!: File;
+  isFileLoading: boolean = false
   sampleData = [
     {
       name: 'Documents Uploaded',
@@ -47,18 +50,36 @@ export class DashboardComponent implements OnInit {
     }
   ];
 
-  constructor(private docService: DocService){}
+  constructor(private snackBar: MatSnackBar, private docService: DocService){}
 
   ngOnInit(): void {
     
   }
   onFileSelected(event: any): void {
     const files: FileList = event.target.files;
-    console.log('Selected files:', files[0].name);
-    this.fileName = files[0].name;
-    // Here you can implement the logic to upload the files to the server or process them as needed.
+    this.fileName = files[0].name
+    console.log('file name', this.fileName)
+    this.uploadedFile = files[0]
+
+
+    
   }
   uploadFile(): void{
+
+    if(this.uploadedFile == null){
+      this.snackBar.open("No file uploaded","close",{duration: 2000, verticalPosition: 'bottom'})
+      return;
+    }
+
+
+    const formData = new FormData();
+    formData.append('file', this.uploadedFile)
+    const user = JSON.parse(sessionStorage.getItem('user') || 'null')
+    this.isFileLoading = true;
+    this.docService.uploadDoc(formData).subscribe((data: any)=>{
+      
+      console.log(data)
+    })
 
   }
 }
