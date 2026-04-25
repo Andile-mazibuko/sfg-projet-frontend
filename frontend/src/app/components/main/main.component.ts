@@ -7,10 +7,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import {MatBadgeModule} from '@angular/material/badge';
 import { Router, RouterOutlet } from "@angular/router";
+import {MatDialog, MatDialogModule} from '@angular/material/dialog'
+import { UserComponent } from '../user/user.component';
 @Component({
   selector: 'app-main',
   standalone: true,
-  imports: [MatDividerModule, MatIconModule, MatButtonModule, CommonModule, MatFormFieldModule, MatInputModule, MatBadgeModule, RouterOutlet],
+  imports: [MatDividerModule, MatIconModule, MatButtonModule, CommonModule, MatFormFieldModule, MatInputModule, MatBadgeModule, RouterOutlet,MatDialogModule],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss'
 })
@@ -32,7 +34,7 @@ export class MainComponent implements OnInit {
     
   ];
 
-  constructor(private router: Router) { }
+  constructor(private router: Router,private dialog: MatDialog) { }
   ngOnInit(): void {
     console.log('Auth User in MainComponent:', JSON.parse(sessionStorage.getItem('user') || 'null'));
 
@@ -46,6 +48,13 @@ export class MainComponent implements OnInit {
     this.menuItems.forEach(item => {
       item.isActive = (item.route === route);
     });
+  }
+  toogleTheme(): void{
+    document.body.classList.toggle('dark');
+  }
+
+  openUserInfo(): void{
+    this.dialog.open(UserComponent,{ width: '10%'})
   }
 
 }

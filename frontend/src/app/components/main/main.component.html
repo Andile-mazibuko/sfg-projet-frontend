@@ -35,7 +35,7 @@
             <button class="notifications">
                 <mat-icon matBadge="3">notifications</mat-icon>
             </button>
-            <button class="notifications">
+            <button class="notifications" (click)="toogleTheme()">
                 <mat-icon>bedtime</mat-icon>
             </button>
             <div class="image-container">
@@ -45,7 +45,7 @@
                 <span>{{ user.userName || "User" }}</span>
                 <p>{{ user.role  || ""}}</p>
             </div>
-            <button mat-button>
+            <button mat-button (click)="openUserInfo()">
                 <mat-icon>keyboard_arrow_down</mat-icon>
             </button>
         </div>
