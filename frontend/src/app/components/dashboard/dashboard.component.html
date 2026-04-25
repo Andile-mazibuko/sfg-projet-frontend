@@ -43,9 +43,25 @@
                         <mat-progress-bar mode="indeterminate"></mat-progress-bar>
                     </div>
                 </div>
-
+                <div class="upload-btn" (click)="uploadFile()">
+                    <button mat-raised-button color="primary">
+                        <mat-icon>save</mat-icon>
+                        upload
+                    </button>
+                </div>
             </div>
             
+        </div>
+        <div class="process-steps">
+            <h2>Document generation flow</h2>
+            <mat-stepper  #stepper>
+                <ng-template matStepLabel>Fill out your name</ng-template>
+                <mat-step label="Upload"></mat-step>
+                <mat-step label="Process"></mat-step>
+                <mat-step label="User stories"></mat-step>
+                <mat-step label="Sprints"></mat-step>
+                <mat-step label="Done"></mat-step>
+            </mat-stepper>
         </div>
         
     </div>

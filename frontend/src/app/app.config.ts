@@ -8,3 +8,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 export const appConfig: ApplicationConfig = {
   providers: [provideHttpClient(),provideRouter(routes), provideClientHydration(), provideAnimationsAsync(),provideHttpClient()]
 };
+
+export const APP_CONFIG = {
+  apiUrl: 'http://localhost:8080/api'
+}

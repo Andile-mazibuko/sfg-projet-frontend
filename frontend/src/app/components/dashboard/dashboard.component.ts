@@ -3,11 +3,13 @@ import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { DocService } from '../../services/doc.service';
+import {MatStepperModule} from '@angular/material/stepper';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule,MatIconModule,MatButtonModule,MatProgressBarModule],
+  imports: [CommonModule,MatIconModule,MatButtonModule,MatProgressBarModule,MatStepperModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
@@ -45,6 +47,7 @@ export class DashboardComponent implements OnInit {
     }
   ];
 
+  constructor(private docService: DocService){}
 
   ngOnInit(): void {
     
@@ -54,5 +57,8 @@ export class DashboardComponent implements OnInit {
     console.log('Selected files:', files[0].name);
     this.fileName = files[0].name;
     // Here you can implement the logic to upload the files to the server or process them as needed.
+  }
+  uploadFile(): void{
+
   }
 }

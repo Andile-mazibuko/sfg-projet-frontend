@@ -2,12 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { UserLogin } from '../models/user';
+import { APP_CONFIG } from '../app.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private url = 'http://localhost:8080/api';
 
   constructor(private http: HttpClient) { }
 
@@ -17,7 +17,7 @@ export class AuthService {
       password: user.password
       // keepLoggedIn: user.keepLoggedIn
     };
-    return this.http.post(`${this.url}/user/login`, body);
+    return this.http.post(`${APP_CONFIG.apiUrl}/user/login`, body);
   }
   createAccount(user: any): Observable<any> {
     const body = {
@@ -27,7 +27,7 @@ export class AuthService {
       role: user.role
       
     };
-    return this.http.post(`${this.url}/user/create-account`, body);
+    return this.http.post(`${APP_CONFIG.apiUrl}/user/create-account`, body);
   }
 
   saveSession(key: string, data: any ): void {
