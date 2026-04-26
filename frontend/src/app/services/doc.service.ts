@@ -13,4 +13,10 @@ export class DocService {
   uploadDoc(body: any): Observable<any>{
     return this.http.post(`${APP_CONFIG.apiUrl}/doc/upload`,body)
   }
+
+  getDocument(id: number) {
+  return this.http.get(`http://localhost:8080/api/doc/${id}`, {
+    responseType: 'arraybuffer'
+  });
+}
 }

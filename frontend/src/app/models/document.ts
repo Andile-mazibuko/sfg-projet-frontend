@@ -11,4 +11,5 @@ export interface DocumentResponse {
     status: string ;
     uploadDate: Date;
     userName: string ;
+    
 }

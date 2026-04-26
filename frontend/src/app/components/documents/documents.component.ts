@@ -1,19 +1,45 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { MatButton, MatButtonModule } from "@angular/material/button";
-import { MatDividerModule } from "@angular/material/divider";
+import { Component, Input, OnInit } from '@angular/core';
+import { MatButton, MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { DocumentResponse } from '../../models/document';
-
+import { MatDialog } from '@angular/material/dialog';
+import { PdfViewerComponent } from '../pdf-viewer/pdf-viewer.component';
+import { DocService } from '../../services/doc.service';
 
 @Component({
   selector: 'app-documents',
   standalone: true,
   imports: [MatButtonModule, MatDividerModule, MatIconModule, CommonModule],
   templateUrl: './documents.component.html',
-  styleUrl: './documents.component.scss'
+  styleUrl: './documents.component.scss',
 })
-export class DocumentsComponent {
+export class DocumentsComponent implements OnInit {
   @Input() documents!: DocumentResponse[];
 
+  constructor(
+    private docService: DocService,
+    private dialog: MatDialog,
+  ) {}
+
+  ngOnInit(): void {
+    if (!this.documents) {
+      this.documents = JSON.parse(sessionStorage.getItem('documents') || '');
+    }
+  }
+
+  openPdf(id: number) {
+    let fileData;
+    this.docService.getDocument(id).subscribe((data) => {
+
+      const blob = new Blob([data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      this.dialog.open(PdfViewerComponent, {
+        width: '40%',
+        height: '90%',
+        data: url,
+      });
+    });
+  }
 }
