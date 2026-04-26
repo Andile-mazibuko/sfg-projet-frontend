@@ -39,7 +39,7 @@
                 <mat-icon>bedtime</mat-icon>
             </button>
             <div class="image-container">
-                <span>{{ user.userName.split(" ")[0].charAt(0).toUpperCase() + user.userName.split(" ")[1].charAt(0).toUpperCase() }}</span>
+                <span>{{ user.userName!.split(" ")[0].charAt(0).toUpperCase() + user.userName!.split(" ")[1].charAt(0).toUpperCase() }}</span>
             </div>
             <div class="credentials">
                 <span>{{ user.userName || "User" }}</span>

@@ -8,6 +8,7 @@ import {MatStepperModule} from '@angular/material/stepper';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {MatTabsModule} from '@angular/material/tabs';
 import { DocumentsComponent } from "../documents/documents.component";
+import { DocumentResponse } from '../../models/document';
 
 @Component({
   selector: 'app-dashboard',
@@ -21,6 +22,8 @@ export class DashboardComponent implements OnInit {
   fileName! : string;
   uploadedFile!: File;
   isFileLoading: boolean = false
+  userDocuments: DocumentResponse[] = JSON.parse(sessionStorage.getItem('documents')|| 'null')
+
   sampleData = [
     {
       name: 'Documents Uploaded',
@@ -52,6 +55,7 @@ export class DashboardComponent implements OnInit {
     }
   ];
 
+
   constructor(private snackBar: MatSnackBar, private docService: DocService){}
 
   ngOnInit(): void {
@@ -73,10 +77,13 @@ export class DashboardComponent implements OnInit {
       return;
     }
 
-
-    const formData = new FormData();
-    formData.append('file', this.uploadedFile)
     const user = JSON.parse(sessionStorage.getItem('user') || 'null')
+    const formData = new FormData();
+  
+    formData.append('file', this.uploadedFile)
+    formData.append('id', String(user.id))
+    
+    
     this.isFileLoading = true;
     this.docService.uploadDoc(formData).subscribe((data: any)=>{
       

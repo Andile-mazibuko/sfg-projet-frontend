@@ -9,6 +9,7 @@ import { MatBadgeModule} from '@angular/material/badge';
 import { Router, RouterOutlet } from "@angular/router";
 import { MatDialog, MatDialogModule} from '@angular/material/dialog'
 import { UserComponent } from '../user/user.component';
+import { User } from '../../models/user';
 @Component({
   selector: 'app-main',
   standalone: true,
@@ -18,7 +19,7 @@ import { UserComponent } from '../user/user.component';
 })
 export class MainComponent implements OnInit {
 
-  user = JSON.parse(sessionStorage.getItem('user') || 'null');
+  user: User = JSON.parse(sessionStorage.getItem('user') || 'null');
   menuItems = [
     { label: 'Dashboard', route: '/dashboard', icon: 'home', isActive: true },
     { label: 'Documents', route: '/documents', icon: 'article', isActive: false },
@@ -37,6 +38,7 @@ export class MainComponent implements OnInit {
   constructor(private router: Router,private dialog: MatDialog) { }
   ngOnInit(): void {
     console.log('Auth User in MainComponent:', JSON.parse(sessionStorage.getItem('user') || 'null'));
+    console.log('User Documents:', JSON.parse(sessionStorage.getItem('documents') || 'null'));
 
   }
   logOut(): void {

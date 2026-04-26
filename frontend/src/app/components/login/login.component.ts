@@ -68,6 +68,7 @@ export class LoginComponent implements OnInit {
             });
           }else if(response && response.user){
             this.auth.saveSession('user', response.user);
+            this.auth.saveSession('documents', response.documents);
             this.router.navigate(['/main']);
           }
         }
