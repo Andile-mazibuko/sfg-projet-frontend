@@ -1,0 +1,79 @@
+.cont{
+    height: 100%;
+    display: block;
+    flex: 1;
+    padding: 8px;
+    
+    .top{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        button{
+            color: navy;
+        }
+        button:hover{
+            text-decoration: underline;
+        }
+    }
+
+    .documents{
+        display: block;
+        padding: 2px;
+        .document{
+            background-color: var(--surface);
+            display: flex;
+            margin-top: 5px;
+            border-radius: 10px;
+            img{
+                width: 12%;
+            }
+
+            .doc-content{
+                // background-color: red;
+                flex: 1;
+                display: flex;
+
+                .info{
+                    min-width: 70%;
+                    display: block;
+                    h2{
+                        font-size: medium;
+                        padding: 0 !important;
+                        margin: 0 !important;
+                    }
+                    .status{
+                        background-color: rgba(190, 248, 156, 0.801);
+                        width: fit-content;
+                        padding: 0 10px;
+                        border-radius: 10px;
+                    }
+                    .date-and-name{
+                        span{
+                            margin-right: 10px;
+                            color: var(--text-secondary);
+                        }
+                    }
+                }
+                .actions{
+                    display: flex;
+                   button{
+                        width: 30px !important;
+                        height: 40%;
+                        display: flex;
+                        align-items: center;
+                        border: none;
+                        background-color: transparent;
+                        cursor: pointer;
+                        mat-icon{
+                            width: 10px;
+                            height: auto;
+                            font-size: 15px;
+                            // color: red;
+                        }
+                    }
+                    
+                }
+            }
+        }
+    }
+}

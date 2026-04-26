@@ -7,11 +7,12 @@ import { DocService } from '../../services/doc.service';
 import {MatStepperModule} from '@angular/material/stepper';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {MatTabsModule} from '@angular/material/tabs';
+import { DocumentsComponent } from "../documents/documents.component";
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule,MatIconModule,MatButtonModule,MatProgressBarModule,MatStepperModule,MatTabsModule],
+  imports: [CommonModule, MatIconModule, MatButtonModule, MatProgressBarModule, MatStepperModule, MatTabsModule, DocumentsComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })

@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import {MatDividerModule} from '@angular/material/divider';
+import { MatDividerModule} from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import {MatBadgeModule} from '@angular/material/badge';
+import { MatBadgeModule} from '@angular/material/badge';
 import { Router, RouterOutlet } from "@angular/router";
-import {MatDialog, MatDialogModule} from '@angular/material/dialog'
+import { MatDialog, MatDialogModule} from '@angular/material/dialog'
 import { UserComponent } from '../user/user.component';
 @Component({
   selector: 'app-main',
@@ -21,7 +21,7 @@ export class MainComponent implements OnInit {
   user = JSON.parse(sessionStorage.getItem('user') || 'null');
   menuItems = [
     { label: 'Dashboard', route: '/dashboard', icon: 'home', isActive: true },
-    { label: 'Documents', route: '/Document', icon: 'article', isActive: false },
+    { label: 'Documents', route: '/documents', icon: 'article', isActive: false },
     { label: 'User Stories', route: '/user-stories', icon: 'calendar_today', isActive: false },
     { label: 'Sprints', route: '/sprints', icon: 'calendar_month', isActive: false },
     { label: 'Reports', route: '/report', icon: 'auto_stories', isActive: false },
@@ -44,7 +44,8 @@ export class MainComponent implements OnInit {
     this.router.navigate(['/login']);
   }
   navigateTo(route: string): void {
-    this.router.navigate([route]);
+    console.log('Route: ', route)
+    this.router.navigate([`/main/${route}`]);
     this.menuItems.forEach(item => {
       item.isActive = (item.route === route);
     });
@@ -54,7 +55,7 @@ export class MainComponent implements OnInit {
   }
 
   openUserInfo(): void{
-    this.dialog.open(UserComponent,{ width: '10%'})
+    this.dialog.open(UserComponent,{ height: "35%",width: '16%',position:{top: "7vh",right: "1%"}})
   }
 
 }

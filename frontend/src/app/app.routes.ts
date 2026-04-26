@@ -4,6 +4,7 @@ import { MainComponent } from './components/main/main.component';
 import { Component } from '@angular/core';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { SprintsComponent } from './components/sprints/sprints.component';
+import { DocumentsComponent } from './components/documents/documents.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -20,6 +21,9 @@ export const routes: Routes = [
             },
             {
                 path: 'sprints', component: SprintsComponent
+            },
+            {
+                path: 'documents', component: DocumentsComponent
             }
             
         ]
