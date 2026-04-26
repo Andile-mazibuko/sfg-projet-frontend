@@ -41,5 +41,21 @@ export class DocumentsComponent implements OnInit {
         data: url,
       });
     });
+
+
   }
+  downloadPdf(doc: DocumentResponse) {
+  this.docService.getDocument(doc.id).subscribe((data: ArrayBuffer) => {
+
+    const blob = new Blob([data], { type: 'application/pdf' });
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = doc.fileName; // file name
+    a.click();
+
+    window.URL.revokeObjectURL(url);
+  });
+}
 }
