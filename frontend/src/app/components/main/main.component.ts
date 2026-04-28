@@ -10,6 +10,7 @@ import { Router, RouterOutlet } from "@angular/router";
 import { MatDialog, MatDialogModule} from '@angular/material/dialog'
 import { UserComponent } from '../user/user.component';
 import { User } from '../../models/user';
+import { ThemeService } from '../../services/theme.service';
 @Component({
   selector: 'app-main',
   standalone: true,
@@ -35,11 +36,9 @@ export class MainComponent implements OnInit {
     
   ];
 
-  constructor(private router: Router,private dialog: MatDialog) { }
+  constructor(private router: Router,private dialog: MatDialog, private themeService: ThemeService) { }
   ngOnInit(): void {
-    console.log('Auth User in MainComponent:', JSON.parse(sessionStorage.getItem('user') || 'null'));
-    console.log('User Documents:', JSON.parse(sessionStorage.getItem('documents') || 'null'));
-
+    
   }
   logOut(): void {
     sessionStorage.removeItem('user');
@@ -52,8 +51,8 @@ export class MainComponent implements OnInit {
       item.isActive = (item.route === route);
     });
   }
-  toogleTheme(): void{
-    document.body.classList.toggle('dark');
+  toggleTheme(): void{
+    this.themeService.toggleTheme();
   }
 
   openUserInfo(): void{

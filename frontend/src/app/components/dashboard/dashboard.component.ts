@@ -86,7 +86,7 @@ export class DashboardComponent implements OnInit {
     
     this.isFileLoading = true;
     this.docService.uploadDoc(formData).subscribe((data: any)=>{
-      
+      sessionStorage.setItem('documents',data)
       console.log(data)
     })
 

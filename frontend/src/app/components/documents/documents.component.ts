@@ -30,7 +30,7 @@ export class DocumentsComponent implements OnInit {
   }
 
   openPdf(id: number) {
-    let fileData;
+
     this.docService.getDocument(id).subscribe((data) => {
 
       const blob = new Blob([data], { type: 'application/pdf' });
