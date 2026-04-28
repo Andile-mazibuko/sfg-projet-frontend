@@ -17,6 +17,7 @@ import { DocService } from '../../services/doc.service';
 })
 export class DocumentsComponent implements OnInit {
   @Input() documents!: DocumentResponse[];
+  @Input() isFullScreen!: boolean
 
   constructor(
     private docService: DocService,
@@ -26,6 +27,9 @@ export class DocumentsComponent implements OnInit {
   ngOnInit(): void {
     if (!this.documents) {
       this.documents = JSON.parse(sessionStorage.getItem('documents') || '');
+    }
+    if(this.isFullScreen == undefined){
+      this.isFullScreen = true;
     }
   }
 

@@ -5,13 +5,15 @@ import { Component } from '@angular/core';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { SprintsComponent } from './components/sprints/sprints.component';
 import { DocumentsComponent } from './components/documents/documents.component';
+import { authGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'login', pathMatch: 'full' },
+    { path: '', component: LoginComponent},
     { path: 'login', component: LoginComponent},
     { 
         path: 'main', 
         component: MainComponent, 
+        canActivate: [authGuard],
         children: [
             {
                 path: '', redirectTo: 'dashboard', pathMatch: 'full'

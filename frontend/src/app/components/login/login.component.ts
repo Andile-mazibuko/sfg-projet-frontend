@@ -13,6 +13,7 @@ import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import { AuthService } from '../../services/auth.service';
 import { UserLogin } from '../../models/user';
 import { Router } from '@angular/router';
+import { ThemeService } from '../../services/theme.service';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -37,9 +38,9 @@ export class LoginComponent implements OnInit {
   showLoginForm: boolean = true;
   userToLogin!: UserLogin;
 
-  constructor(private auth: AuthService, private snackBar : MatSnackBar, private router: Router) { }
+  constructor(private auth: AuthService, private snackBar : MatSnackBar, private router: Router, private themeService: ThemeService) { }
   ngOnInit(): void {
-    
+    this.themeService.toggleTheme();
     this.logInformGroup = new FormGroup({
       email: new FormControl('', [Validators.required,Validators.email]),
       password: new FormControl('', Validators.required),

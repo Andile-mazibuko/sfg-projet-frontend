@@ -6,9 +6,9 @@
   <mat-divider></mat-divider>
   <div class="documents">
     <div *ngFor="let doc of documents" class="document">
-        <img src="assets/images/pdf2-svgrepo-com.svg" alt="">
+        <img src="assets/images/pdf2-svgrepo-com.svg" alt="" [style.width]="isFullScreen ? '5%': '12%'">
         <div class="doc-content">
-            <div class="info">
+            <div class="info" [style.minWidth]="isFullScreen ? '90%': '70%'">
                 <h2>{{ doc.fileName}}</h2>
                 <div class="status">
                     {{ doc.status }}
@@ -20,9 +20,9 @@
 
             </div>
             <div class="actions">
-                <button (click)="openPdf(doc.id)"><mat-icon>visibility</mat-icon></button>
-                <button (click)="downloadPdf(doc)"><mat-icon>download</mat-icon></button>
-                <button><mat-icon>delete</mat-icon></button>
+                <button (click)="openPdf(doc.id)" [style.width]="isFullScreen ? '40px': '30px'"><mat-icon>visibility</mat-icon></button>
+                <button (click)="downloadPdf(doc)" [style.width]="isFullScreen ? '40px': '30px'"><mat-icon>download</mat-icon></button>
+                <button [style.width]="isFullScreen ? '40px': '30px'"><mat-icon>delete</mat-icon></button>
             </div>
         </div>
     </div>

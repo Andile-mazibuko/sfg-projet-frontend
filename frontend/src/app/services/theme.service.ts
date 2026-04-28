@@ -9,17 +9,26 @@ export class ThemeService {
 
   toggleTheme(): void{
     const theme = localStorage.getItem('theme');
-    console.log('Theme: ', theme)
-    
-    if(!theme){
-      document.body.classList.toggle('dark');
-      localStorage.setItem('theme', 'dark')
-      return;
-    }
 
-    if(theme == 'dark'){
-       document.body.classList.remove('dark');
-    }
+    if(theme){
+      if(theme == 'dark'){
+        document.body.classList.add('dark')
+      }
+      else{
+         document.body.classList.remove('dark')
+      }
 
+    }
   }
 }
+
+  // toggleTheme(): void{
+  //   const theme = localStorage.getItem('theme');
+  //   if(theme == 'dark'){
+  //     localStorage.setItem('theme', 'light')
+  //     document.body.classList.remove('dark')
+  //     return
+  //   } 
+  //   localStorage.setItem('theme', 'dark')
+  //   this.themeService.toggleTheme();
+  // }

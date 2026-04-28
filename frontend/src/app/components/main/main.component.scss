@@ -83,7 +83,8 @@
     justify-content: center;
     button{
         width: 80%;
-        // background-color: var(--border);
+        color: var(--text-secondary);
+        background-color: var(--border);
         margin: 2%;
     }
 }
@@ -138,7 +139,7 @@ mat-divider{
             color: #ffffff;
             font-weight: bold;
             span{
-                color: var(--text) !important;
+                color: #fff !important;
             }
         }
 

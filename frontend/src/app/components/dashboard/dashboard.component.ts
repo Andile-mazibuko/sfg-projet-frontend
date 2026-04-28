@@ -23,6 +23,7 @@ export class DashboardComponent implements OnInit {
   uploadedFile!: File;
   isFileLoading: boolean = false
   userDocuments: DocumentResponse[] = JSON.parse(sessionStorage.getItem('documents')|| 'null')
+  isFullScreen: boolean = false
 
   sampleData = [
     {
