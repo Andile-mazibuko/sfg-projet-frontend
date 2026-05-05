@@ -1,7 +1,7 @@
 <div class="cont">
   <div class="top">
     <h2>Documents</h2>
-    <button mat-button>View All</button>
+    <button mat-button *ngIf="!isFullScreen" >View All</button>
   </div>
   <mat-divider></mat-divider>
   <div class="documents">
@@ -20,9 +20,9 @@
 
             </div>
             <div class="actions">
-                <button (click)="openPdf(doc.id)" [style.width]="isFullScreen ? '40px': '30px'"><mat-icon>visibility</mat-icon></button>
-                <button (click)="downloadPdf(doc)" [style.width]="isFullScreen ? '40px': '30px'"><mat-icon>download</mat-icon></button>
-                <button [style.width]="isFullScreen ? '40px': '30px'"><mat-icon>delete</mat-icon></button>
+                <button (click)="openPdf(doc.id)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">visibility</mat-icon></button>
+                <button (click)="downloadPdf(doc)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">download</mat-icon></button>
+                <button  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon  [style.fontSize]="isFullScreen ? '25px': '18px'">delete</mat-icon></button>
             </div>
         </div>
     </div>

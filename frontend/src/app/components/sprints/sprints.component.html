@@ -1,1 +1,61 @@
-<p>sprints works!</p>
+<div class="sprints-container">
+    <div *ngIf="isFullScreen" class="intro-area">
+        <h1>Project Name </h1>
+        <mat-form-field appearance="outline">
+            <mat-label>Select me</mat-label>
+            <mat-select>
+            <mat-option value="option">Option</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+  <div class="sprints">
+    <div class="backlog">
+      
+     <div class="top-area">
+        <h1>Backlog</h1>
+        <div class="sprint-count">
+          {{ dummySprints.sprints.length }}
+        </div>
+      </div>
+
+      <div class="sp" *ngFor="let item of dummySprints.sprints">
+        <div class="prio">
+            H
+        </div>
+        <div class="sp-info">
+            <h2> {{ item.name | slice:0:20 }}...</h2>
+            <div class="icon-info">
+                <mat-icon>auto_stories</mat-icon>{{ item.stories.length }}
+            </div>
+            
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sprint" *ngFor="let sprint of dummySprints.sprints">
+      
+     <div class="top-area">
+        <h1> Sprint-{{sprint.order}} </h1>
+        <div class="sprint-count">
+          {{ sprint.stories.length }}
+        </div>
+      </div>
+
+      <div class="sp" *ngFor="let story of sprint.stories">
+        <div class="prio">
+            H
+        </div>
+        <div class="sp-info">
+            <h2> {{ story.feature}}...</h2>
+            <div class="icon-info">
+                <mat-icon>auto_stories</mat-icon>
+            </div>
+            
+        </div>
+      </div>
+
+    </div>
+    <!-- <div class="sprint">dsadsa</div> -->
+  </div>
+</div>

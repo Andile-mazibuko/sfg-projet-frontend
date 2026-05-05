@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output } from '@angular/core';
 import { MatButton, MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,6 +7,7 @@ import { DocumentResponse } from '../../models/document';
 import { MatDialog } from '@angular/material/dialog';
 import { PdfViewerComponent } from '../pdf-viewer/pdf-viewer.component';
 import { DocService } from '../../services/doc.service';
+import { EventEmitter } from 'stream';
 
 @Component({
   selector: 'app-documents',
@@ -49,17 +50,18 @@ export class DocumentsComponent implements OnInit {
 
   }
   downloadPdf(doc: DocumentResponse) {
-  this.docService.getDocument(doc.id).subscribe((data: ArrayBuffer) => {
+    this.docService.getDocument(doc.id).subscribe((data: ArrayBuffer) => {
 
-    const blob = new Blob([data], { type: 'application/pdf' });
-    const url = window.URL.createObjectURL(blob);
+      const blob = new Blob([data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
 
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = doc.fileName; // file name
-    a.click();
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = doc.fileName; // file name
+      a.click();
 
-    window.URL.revokeObjectURL(url);
-  });
-}
+      window.URL.revokeObjectURL(url);
+    });
+  }
+
 }
