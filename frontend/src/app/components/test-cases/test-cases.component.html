@@ -1,0 +1,40 @@
+<div class="testcases-container">
+  <mat-card class="testcase-card" *ngFor="let tc of testCases">
+    <div class="top-section">
+      <div>
+        <h2>{{ tc.testId }}</h2>
+        <p>{{ tc.description }}</p>
+      </div>
+
+      <span class="status" [ngClass]="tc.status.toLowerCase()">
+        {{ tc.status }}
+      </span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="section">
+      <h3>Test Steps</h3>
+
+      <div class="step" *ngFor="let step of tc.steps">
+        <div class="step-order">
+          {{ step.testOrder }}
+        </div>
+
+        <p>{{ step.description }}</p>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="result-box">
+        <h4>Expected Results</h4>
+        <p>{{ tc.expectedResults }}</p>
+      </div>
+
+      <div class="result-box">
+        <h4>Actual Results</h4>
+        <p>{{ tc.actualResults }}</p>
+      </div>
+    </div>
+  </mat-card>
+</div>

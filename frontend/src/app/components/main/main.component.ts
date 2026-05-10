@@ -26,8 +26,8 @@ export class MainComponent implements OnInit {
     { label: 'Documents', route: '/documents', icon: 'article', isActive: false },
     { label: 'User Stories', route: '/user-stories', icon: 'calendar_today', isActive: false },
     { label: 'Sprints', route: '/sprints', icon: 'calendar_month', isActive: false },
-    { label: 'Reports', route: '/report', icon: 'auto_stories', isActive: false },
     { label: 'Test Cases', route: '/test-cases', icon: 'biotech', isActive: false },
+    { label: 'Reports', route: '/report', icon: 'auto_stories', isActive: false },
     { label: 'Analytics', route: '/analytics', icon: 'analytics', isActive: false },
     { label: 'Settings', route: '/settings', icon: 'settings', isActive: false },
 

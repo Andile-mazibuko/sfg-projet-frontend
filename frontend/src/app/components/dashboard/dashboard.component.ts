@@ -12,6 +12,7 @@ import { DocumentResponse } from '../../models/document';
 import { SprintsComponent } from '../sprints/sprints.component';
 import { User } from '../../models/user';
 import { UserstoriesComponent } from "../userstories/userstories.component";
+import { TestCasesComponent } from "../test-cases/test-cases.component";
 
 @Component({
   selector: 'app-dashboard',
@@ -25,7 +26,8 @@ import { UserstoriesComponent } from "../userstories/userstories.component";
     MatTabsModule,
     DocumentsComponent,
     SprintsComponent,
-    UserstoriesComponent
+    UserstoriesComponent,
+    TestCasesComponent
 ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
