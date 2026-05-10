@@ -12,10 +12,9 @@
     </mat-expansion-panel-header>
     <div class="contain-stories">
         <div *ngFor="let item of item.stories" class="story">
+        <mat-divider></mat-divider>
         <div class="sum-line"><h2>role: </h2>  <p>  {{item.role}}</p></div>
-        <mat-divider></mat-divider>
         <div class="sum-line"><h2>Feature: </h2><p>{{item.feature}}</p></div>
-        <mat-divider></mat-divider>
         <div class="sum-line"><h2>User Story: </h2><p>{{item.userStory}}</p></div>
         <mat-divider></mat-divider>
     </div>

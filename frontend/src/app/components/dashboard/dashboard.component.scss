@@ -209,3 +209,29 @@ mat-stepper{
   
 }
 
+
+
+// stepper
+::ng-deep .mat-step-label {
+  color: var(--text) !important;
+}
+
+::ng-deep .mat-step-header[aria-selected="true"] .mat-step-label {
+  color: #00bcd4 !important;
+}
+
+
+// tabs
+::ng-deep .mat-mdc-tab .mdc-tab__text-label {
+   color: var(--text) !important;
+}
+
+/* Active tab */
+::ng-deep .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: #00bcd4 !important;
+}
+
+/* Tab underline/indicator */
+::ng-deep .mdc-tab-indicator__content--underline {
+  border-color: #00bcd4 !important;
+}
