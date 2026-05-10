@@ -10,6 +10,8 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { DocumentsComponent } from '../documents/documents.component';
 import { DocumentResponse } from '../../models/document';
 import { SprintsComponent } from '../sprints/sprints.component';
+import { User } from '../../models/user';
+import { UserstoriesComponent } from "../userstories/userstories.component";
 
 @Component({
   selector: 'app-dashboard',
@@ -23,11 +25,17 @@ import { SprintsComponent } from '../sprints/sprints.component';
     MatTabsModule,
     DocumentsComponent,
     SprintsComponent,
-  ],
+    UserstoriesComponent
+],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent implements OnInit {
+
+  user!: User;
+  activeDoc!: any;
+  lastUploadedDoc: any;
+
   fileName!: string;
   uploadedFile!: File;
   isFileLoading: boolean = false;
@@ -72,14 +80,18 @@ export class DashboardComponent implements OnInit {
     private docService: DocService,
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.user = JSON.parse(sessionStorage.getItem("user") || "error: 404");
+    this.getLastProcessedDocumentInfo(this.user.id!)
+  }
+
   onFileSelected(event: any): void {
     const files: FileList = event.target.files;
     this.fileName = files[0].name;
     console.log('file name', this.fileName);
     this.uploadedFile = files[0];
   }
-  uploadFile(): void {
+  uploadDocument(): void {
     if (this.uploadedFile == null) {
       this.snackBar.open('No file uploaded', 'close', {
         duration: 2000,
@@ -96,8 +108,45 @@ export class DashboardComponent implements OnInit {
 
     this.isFileLoading = true;
     this.docService.uploadDoc(formData).subscribe((data: any) => {
-      sessionStorage.setItem('documents', data);
-      console.log(data);
+      this.lastUploadedDoc = data
+      
+      // update user documents
+      this.docService.getUserDocuments(user.id).subscribe((data: DocumentResponse[]) => {
+        console.log("All docs", data)
+        this.userDocuments = data
+        sessionStorage.setItem("documents", JSON.stringify(data))
+      })
+      this.checkStatus(data.id)
+      
     });
   }
+
+  getLastProcessedDocumentInfo(user_id: number){
+   this.docService.getLastProcessedDocumentInfo(user_id).subscribe((data: any)=> {
+    this.activeDoc = data
+    sessionStorage.setItem("active-doc",JSON.stringify(data))
+
+   })
+  }
+
+  checkStatus(docId: number): string {
+    let status = ''
+    setTimeout(()=>{
+      this.docService.getDocumentInfo(docId).subscribe((data: DocumentResponse)=>{
+        if(data.status.toUpperCase() != "PROCESSED"){
+          this.checkStatus(docId);
+        }
+        else{
+          if (this.user?.id) {
+            this.getLastProcessedDocumentInfo(this.user.id);
+            this.isFileLoading = false;
+          }
+        }
+      })
+    },2000)
+
+    return status
+  }
+
+  
 }

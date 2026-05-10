@@ -1,0 +1,25 @@
+<div class="us-containter">
+  <mat-expansion-panel 
+  *ngFor="let item of activeDocSprints; let i = index"
+  [expanded]="i === 0"
+  (opened)="panelOpenState.set(true)" 
+  (closed)="panelOpenState.set(false)">
+    <mat-expansion-panel-header>
+      <mat-panel-title> {{item.name}} </mat-panel-title>
+      <!-- <mat-panel-description>
+         {{item.name}}
+      </mat-panel-description> -->
+    </mat-expansion-panel-header>
+    <div class="contain-stories">
+        <div *ngFor="let item of item.stories" class="story">
+        <div class="sum-line"><h2>role: </h2>  <p>  {{item.role}}</p></div>
+        <mat-divider></mat-divider>
+        <div class="sum-line"><h2>Feature: </h2><p>{{item.feature}}</p></div>
+        <mat-divider></mat-divider>
+        <div class="sum-line"><h2>User Story: </h2><p>{{item.userStory}}</p></div>
+        <mat-divider></mat-divider>
+    </div>
+    </div>
+    
+  </mat-expansion-panel>
+</div>

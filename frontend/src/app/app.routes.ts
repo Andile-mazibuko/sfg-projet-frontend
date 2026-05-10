@@ -6,6 +6,7 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { SprintsComponent } from './components/sprints/sprints.component';
 import { DocumentsComponent } from './components/documents/documents.component';
 import { authGuard } from './auth/auth.guard';
+import { UserstoriesComponent } from './components/userstories/userstories.component';
 
 export const routes: Routes = [
     { path: '', component: LoginComponent},
@@ -26,7 +27,10 @@ export const routes: Routes = [
             },
             {
                 path: 'documents', component: DocumentsComponent
-            }
+            },
+            {
+                path: 'user-stories', component: UserstoriesComponent
+            },
             
         ]
     }

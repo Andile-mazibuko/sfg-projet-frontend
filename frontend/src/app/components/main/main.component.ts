@@ -41,7 +41,7 @@ export class MainComponent implements OnInit {
   }
 
   logOut(): void {
-    sessionStorage.removeItem('user');
+    sessionStorage.clear()
     this.router.navigate(['/login']);
   }
 

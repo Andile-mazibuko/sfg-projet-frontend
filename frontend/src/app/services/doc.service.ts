@@ -15,8 +15,18 @@ export class DocService {
   }
 
   getDocument(id: number) {
-  return this.http.get(`http://localhost:8080/api/doc/${id}`, {
-    responseType: 'arraybuffer'
-  });
-}
+    return this.http.get(`${APP_CONFIG.apiUrl}/doc/pdf/${id}`, {
+      responseType: 'arraybuffer'
+    });
+  }
+
+  getLastProcessedDocumentInfo(user_id: number): Observable<any>{
+    return this.http.get(`${APP_CONFIG.apiUrl}/doc/last-doc-info/${user_id}`)
+  }
+  getDocumentInfo(id: number):Observable<any>{
+    return this.http.get(`${APP_CONFIG.apiUrl}/doc/${id}`)
+  }
+  getUserDocuments(user_id: number):Observable<any>{
+    return this.http.get(`${APP_CONFIG.apiUrl}/doc/user/docs/${user_id}`)
+  }
 }

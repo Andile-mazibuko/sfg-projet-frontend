@@ -193,8 +193,8 @@ mat-stepper{
   gap: 10px;
   margin-top: 10px;
   flex: 1;
-  min-height: 50%; // temp
-  
+  height: 52%; // temp
+  overflow: hidden;
   .docs-container{
     width: 30%;
     background-color: var(--bg);

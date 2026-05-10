@@ -17,7 +17,10 @@
 
         display: flex;
         flex-wrap: nowrap;
-        
+        background-color: red;
+        max-width: 100% !important;
+        overflow: hidden;
+        overflow-x: scroll;
         .backlog, .sprint{
             background-color: var(--bg);
             width: 25%;

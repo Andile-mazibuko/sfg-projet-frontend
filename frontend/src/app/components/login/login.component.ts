@@ -93,7 +93,7 @@ export class LoginComponent implements OnInit {
         next: (response) => {
           if(response && response.error){
             this.snackBar.open(response.error, 'Close', {
-              duration: 2000,
+              duration: 5000,
               horizontalPosition: 'center',
               verticalPosition: 'bottom',
             });
