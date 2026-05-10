@@ -1,5 +1,8 @@
 .sprints-container{
     flex: 1;
+    max-height: 90%;
+    overflow: hidden;
+    overflow-y: scroll;
     // background-color:  red;
     .intro-area{
         display: flex;
@@ -14,16 +17,17 @@
         
     }
     .sprints{
-
         display: flex;
-        flex-wrap: nowrap;
-        background-color: red;
+        flex-wrap: wrap;
+        justify-content: center;
         max-width: 100% !important;
         overflow: hidden;
         overflow-x: scroll;
+        overflow-y: scroll;
+        max-height: 100%;
         .backlog, .sprint{
             background-color: var(--bg);
-            width: 25%;
+            width: 20%;
             display: block;
             margin: 5px 2px;
             border-radius: 10px;

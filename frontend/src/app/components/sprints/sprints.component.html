@@ -36,20 +36,20 @@
     <div class="sprint" *ngFor="let sprint of activeDocSprints?.sprints">
       
      <div class="top-area">
-        <h1> Sprint-{{sprint.order}} </h1>
+        <h1 [style.fontSize]="isFullScreen ? '20px': '15px'"> Sprint-{{sprint.order}} </h1>
         <div class="sprint-count">
           {{ sprint.stories.length }}
         </div>
       </div>
 
       <div class="sp" *ngFor="let story of sprint.stories">
-        <div class="prio">
+        <div [style.fontSize]="isFullScreen ? '20px': '15px'" class="prio">
             H
         </div>
         <div class="sp-info">
-            <h2> {{ story.feature}}...</h2>
+            <h2 [style.fontSize]="isFullScreen ? '14px': '11px'"> {{ story.feature}}...</h2>
             <div class="icon-info">
-                <mat-icon>auto_stories</mat-icon>
+                <mat-icon [style.fontSize]="isFullScreen ? '14px': '11px'">auto_stories</mat-icon>
             </div>
             
         </div>
