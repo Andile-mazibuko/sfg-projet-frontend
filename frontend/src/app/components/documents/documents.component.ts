@@ -19,19 +19,21 @@ import { EventEmitter } from 'stream';
 export class DocumentsComponent implements OnInit {
   @Input() documents!: DocumentResponse[];
   @Input() isFullScreen!: boolean
-
+  activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
   constructor(
     private docService: DocService,
     private dialog: MatDialog,
   ) {}
 
   ngOnInit(): void {
+    
     if (!this.documents) {
       this.documents = JSON.parse(sessionStorage.getItem('documents') || '');
     }
     if(this.isFullScreen == undefined){
       this.isFullScreen = true;
     }
+
   }
 
   openPdf(id: number) {

@@ -8,7 +8,7 @@
     <div *ngFor="let doc of documents" class="document">
         <img src="assets/images/pdf2-svgrepo-com.svg" alt="" [style.width]="isFullScreen ? '5%': '12%'">
         <div class="doc-content">
-            <div class="info" [style.minWidth]="isFullScreen ? '90%': '70%'">
+            <div class="info" [style.minWidth]="isFullScreen ? '85%': '55%'">
                 <h2>{{ doc.fileName}}</h2>
                 <div class="status">
                     {{ doc.status }}
@@ -17,9 +17,15 @@
                     <span>{{ doc.uploadDate | date:'mediumDate' }}</span>
                     <span>{{ doc.userName }}</span>
                 </div>
-
+                
+            </div>
+            <div *ngIf="activeDoc.document.id == doc.id" class="active-doc">
+                <div class="doc-status">
+                    Active
+                </div>
             </div>
             <div class="actions">
+                
                 <button (click)="openPdf(doc.id)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">visibility</mat-icon></button>
                 <button (click)="downloadPdf(doc)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">download</mat-icon></button>
                 <button  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon  [style.fontSize]="isFullScreen ? '25px': '18px'">delete</mat-icon></button>

@@ -54,7 +54,23 @@
                             color: var(--text-secondary);
                         }
                     }
+
                 }
+                .active-doc{
+                        display: flex;
+                        width: 100px;
+                        justify-content: center;
+                        align-items: center;
+                        .doc-status{
+                            border: 2px solid rgba(0, 218, 152, 0.719);
+                            height: 40%;
+                            width: 80%;
+                            border-radius: 20px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                        }
+                    }
                 .actions{
                     display: flex;
                     align-items: center;
