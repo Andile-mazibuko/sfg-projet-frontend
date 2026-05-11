@@ -61,14 +61,14 @@ export class DashboardComponent implements OnInit {
     this.sampleData = [
       {
         name: 'Documents Uploaded',
-        value: this.userDocuments.length,
+        value: this.userDocuments == undefined? 0: this.userDocuments.length,
         icon: 'article',
         iconColor: '#6366f1', // primary
         bg: '#d0d9f8',
       },
       {
         name: 'Processed Documents',
-        value:  this.userDocuments.length,
+        value:  this.userDocuments == undefined? 0: this.userDocuments.length,
         icon: 'check_circle',
         iconColor: '#22c55e', // success
         bg: '#b7face',

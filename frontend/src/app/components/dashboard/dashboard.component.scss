@@ -217,7 +217,7 @@ mat-stepper{
 }
 
 ::ng-deep .mat-step-header[aria-selected="true"] .mat-step-label {
-  color: #00bcd4 !important;
+  // color: #00bcd4 !important;
 }
 
 
@@ -228,7 +228,7 @@ mat-stepper{
 
 /* Active tab */
 ::ng-deep .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
-  color: #00bcd4 !important;
+  // color: #00bcd4 !important;
 }
 
 /* Tab underline/indicator */
