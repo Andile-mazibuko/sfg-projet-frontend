@@ -39,4 +39,17 @@ export class SprintsComponent implements OnInit {
 
     this.isEmpty = !this.activeDocSprints;
   }
+
+  getPriorityClass(priority: string): string {
+    switch (priority?.toLowerCase()) {
+      case 'high':
+        return 'high-priority';
+      case 'medium':
+        return 'medium-priority';
+      case 'low':
+        return 'low-priority';
+      default:
+        return '';
+    }
+  }
 }

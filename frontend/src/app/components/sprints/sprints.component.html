@@ -1,3 +1,7 @@
+
+<div *ngIf="isFullScreen" class="top-area">
+  <button mat-raised-button><mat-icon>add</mat-icon> Add sprint</button>
+</div>
 <div *ngIf="!isEmpty" class="sprints-container">
     <!-- <div *ngIf="isFullScreen" class="intro-area">
         <h1>Project Name </h1>
@@ -37,8 +41,8 @@
       
      <div class="top-area">
         <h1 [style.fontSize]="isFullScreen ? '20px': '15px'"> Sprint-{{sprint.order}} </h1>
-        <div class="sprint-count">
-          {{ sprint.stories.length }}
+        <div class="sprint-count" [style.fontSize]="isFullScreen ? '12px': '8px'" [ngClass]="getPriorityClass(sprint.priority)">
+          {{ sprint.priority}}
         </div>
       </div>
 
