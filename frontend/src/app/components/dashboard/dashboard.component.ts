@@ -57,6 +57,33 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.user = JSON.parse(sessionStorage.getItem("user") || "error: 404");
     this.getLastProcessedDocumentInfo(this.user.id!)
+    this.activeDoc = JSON.parse(sessionStorage.getItem("active-doc")|| "null")
+    console.log("active doc", this.activeDoc)
+    this.updateSampleData();
+  }
+
+  updateSampleData(): void {
+    const processedDocsCount = this.userDocuments?.filter(doc => doc.status?.toUpperCase() === 'PROCESSED').length || 0;
+      const sprintCount = this.activeDoc?.sprints?.length || 0;
+
+  const userStoryCount =
+    this.activeDoc?.sprints?.reduce(
+      (total: number, sprint: any) =>
+        total + (sprint.stories?.length || 0),
+      0
+    ) || 0;
+
+  const testCaseCount =
+    this.activeDoc?.sprints?.reduce(
+      (total: number, sprint: any) =>
+        total +
+        (sprint.stories?.reduce(
+          (storyTotal: number, story: any) =>
+            storyTotal + (story.testCases?.length || 0),
+          0
+        ) || 0),
+      0
+    ) || 0;
 
     this.sampleData = [
       {
@@ -68,27 +95,26 @@ export class DashboardComponent implements OnInit {
       },
       {
         name: 'Processed Documents',
-        value:  this.userDocuments == undefined? 0: this.userDocuments.length,
+        value: processedDocsCount,
         icon: 'check_circle',
         iconColor: '#22c55e', // success
         bg: '#b7face',
       },
       {
         name: 'User Stories Generated',
-        value: 23,
+        value: userStoryCount,
         icon: 'list_alt',
         iconColor: '#3b82f6', // info (better than warning here)
         bg: '#dbeafe',
       },
       {
         name: 'Active Sprints',
-        value: Math.floor(Math.random() * 4) + 3,
+        value: sprintCount,
         icon: 'calendar_today',
         iconColor: '#f59e0b', // warning (ongoing activity)
         bg: '#faedbb',
       },
     ];
-    this.setAllCompleted(true)
   }
 
   onFileSelected(event: any): void {
@@ -123,6 +149,7 @@ export class DashboardComponent implements OnInit {
         console.log("All docs", data)
         this.userDocuments = data
         sessionStorage.setItem("documents", JSON.stringify(data))
+        this.updateSampleData();
       })
       this.checkStatus(data.id)
       
@@ -136,6 +163,7 @@ export class DashboardComponent implements OnInit {
     if(data.document.status && data.document.status.toUpperCase() === "PROCESSED"){
       this.allCompleted = true
     }
+    this.updateSampleData();
     sessionStorage.setItem("active-doc",JSON.stringify(data))
 
    })
@@ -160,13 +188,6 @@ export class DashboardComponent implements OnInit {
     return status
   }
 
-  setAllCompleted(value: boolean) {
-    this.allCompleted = value;
 
-    this.stepper.steps.forEach(step => {
-      step.completed = value;
-      step.interacted = value;
-    });
-  }
   
 }
