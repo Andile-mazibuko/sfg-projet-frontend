@@ -56,10 +56,17 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.user = JSON.parse(sessionStorage.getItem("user") || "error: 404");
-    this.getLastProcessedDocumentInfo(this.user.id!)
-    this.activeDoc = JSON.parse(sessionStorage.getItem("active-doc")|| "null")
-    console.log("active doc", this.activeDoc)
-    this.updateSampleData();
+    this.activeDoc = JSON.parse(sessionStorage.getItem("active-doc") || "null");
+
+
+    if (this.activeDoc) {
+      if (this.activeDoc.document?.status?.toUpperCase() === "PROCESSED") {
+        this.allCompleted = true;
+      }
+      this.updateSampleData();
+    } else {
+      this.getLastProcessedDocumentInfo(this.user.id!);
+    }
   }
 
   updateSampleData(): void {
