@@ -177,6 +177,12 @@ export class DashboardComponent implements OnInit {
    })
   }
 
+  onActiveDocChanged(newActiveDoc: any): void {
+    this.activeDoc = newActiveDoc;
+    this.allCompleted = newActiveDoc?.document?.status?.toUpperCase() === 'PROCESSED';
+    this.updateSampleData();
+  }
+
   checkStatus(docId: number): string {
     let status = ''
     setTimeout(()=>{

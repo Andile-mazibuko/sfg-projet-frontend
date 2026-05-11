@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatButton, MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -22,6 +22,7 @@ export class DocumentsComponent implements OnInit {
   @Input() documents!: DocumentResponse[];
   @Input() isFullScreen!: boolean
   @Input() activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
+  @Output() activeDocChange = new EventEmitter<any>();
   isProcessingFailed: boolean = false
   constructor(
     private docService: DocService,
@@ -83,6 +84,8 @@ export class DocumentsComponent implements OnInit {
 
       if(failedDoc.status.toUpperCase() ==="PROCESSED"){
         sessionStorage.setItem("active-doc", JSON.stringify(failedDoc))
+        this.activeDoc = failedDoc;
+        this.activeDocChange.emit(failedDoc);
       }
       this.isProcessingFailed = false
     })
@@ -96,6 +99,8 @@ export class DocumentsComponent implements OnInit {
       }
       console.log(newActiveDoc)
       sessionStorage.setItem("active-doc", JSON.stringify(newActiveDoc))
+      this.activeDoc = newActiveDoc;
+      this.activeDocChange.emit(newActiveDoc);
     })
   }
 }
