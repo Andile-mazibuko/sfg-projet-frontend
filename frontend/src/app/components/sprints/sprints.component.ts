@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTreeModule } from '@angular/material/tree';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,10 +6,12 @@ import { CommonModule } from '@angular/common';
 import { MatFormField, MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { AddNewSprintComponent } from '../add-new-sprint/add-new-sprint.component';
 @Component({
   selector: 'app-sprints',
   standalone: true,
-  imports: [MatButtonModule, MatIconModule, MatTreeModule, CommonModule, MatFormFieldModule,MatInputModule,MatSelectModule],
+  imports: [MatButtonModule, MatIconModule, MatTreeModule, CommonModule, MatFormFieldModule,MatInputModule,MatSelectModule, MatDialogModule],
   templateUrl: './sprints.component.html',
   styleUrl: './sprints.component.scss',
 })
@@ -19,6 +21,8 @@ export class SprintsComponent implements OnInit {
   @Input() activeDocSprints!: any 
   priorities!: any[] 
   isEmpty: boolean = false
+
+  constructor(private dialog: MatDialog) {}
 
   ngOnInit(): void {
     if(this.isFullScreen == undefined){
@@ -53,6 +57,10 @@ export class SprintsComponent implements OnInit {
     }
   }
   addNewSprint(): void{
-    
+    const dialogRef = this.dialog.open(AddNewSprintComponent, {
+      width: '500px',
+      data: { activeDocSprints: this.activeDocSprints }
+    });
+
   }
 }
