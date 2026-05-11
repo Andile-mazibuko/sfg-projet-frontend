@@ -52,4 +52,7 @@ export class SprintsComponent implements OnInit {
         return '';
     }
   }
+  addNewSprint(): void{
+    
+  }
 }

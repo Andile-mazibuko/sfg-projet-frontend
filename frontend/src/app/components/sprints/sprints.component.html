@@ -1,6 +1,6 @@
 
 <div *ngIf="isFullScreen" class="top-area">
-  <button mat-raised-button><mat-icon>add</mat-icon> Add sprint</button>
+  <button mat-raised-button (click)="addNewSprint()"><mat-icon>add</mat-icon> Add sprint</button>
 </div>
 <div *ngIf="!isEmpty" class="sprints-container">
     <!-- <div *ngIf="isFullScreen" class="intro-area">
