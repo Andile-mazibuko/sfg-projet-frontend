@@ -3,7 +3,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { MatButton, MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { DocumentResponse } from '../../models/document';
+import { DocumentResponse, Sprint } from '../../models/document';
 import { MatDialog } from '@angular/material/dialog';
 import { PdfViewerComponent } from '../pdf-viewer/pdf-viewer.component';
 import { DocService } from '../../services/doc.service';
@@ -36,7 +36,7 @@ export class DocumentsComponent implements OnInit {
     if(this.isFullScreen == undefined){
       this.isFullScreen = true;
     }
-
+    this.docService.sortDocuments(this.documents)
     console.log('Documents',this.documents)
     
   }
@@ -88,4 +88,14 @@ export class DocumentsComponent implements OnInit {
     })
   }
 
+  activateDocument(doc: any){
+    this.docService.getDocumentSprints(doc.id).subscribe((data: Sprint[]) => {
+      const newActiveDoc = { 
+        document: doc,
+        sprints: data
+      }
+      console.log(newActiveDoc)
+      sessionStorage.setItem("active-doc", JSON.stringify(newActiveDoc))
+    })
+  }
 }

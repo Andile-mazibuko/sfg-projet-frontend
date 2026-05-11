@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { APP_CONFIG } from '../app.config';
 import { Observable } from 'rxjs';
+import { DocumentResponse } from '../models/document';
 
 @Injectable({
   providedIn: 'root'
@@ -33,4 +34,14 @@ export class DocService {
   repocessFailedDoc(doc_id: number):Observable<any>{
     return this.http.get(`${APP_CONFIG.apiUrl}/doc/process/${doc_id}`)
   }
+  getDocumentSprints(doc_id: number): Observable<any>{
+    return this.http.get(`${APP_CONFIG.apiUrl}/doc/sprints/${doc_id}`)
+  }
+  sortDocuments(documents: DocumentResponse[]): DocumentResponse[] {
+  return documents.sort(
+    (a, b) =>
+      new Date(b.uploadDate).getTime() -
+      new Date(a.uploadDate).getTime()
+  );
+}
 }

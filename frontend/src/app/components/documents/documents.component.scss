@@ -33,7 +33,8 @@
                 // background-color: red;
                 flex: 1;
                 display: flex;
-
+                border-radius: 10px;
+                padding: 10px;
                 .info{
                     // min-width: 70%;
                     display: block;
@@ -76,6 +77,13 @@
                     align-items: center;
                     justify-content: right;
                     flex: 1;
+                    .active-btn{
+                        background-color: var(--border) !important;
+                        padding: 10px;
+                        border-radius: 10px;
+                        color: var(--text);
+                        box-shadow: 5px 5px 10px 0px rgba(0, 0, 0, 0.5); 
+                    }
                    button{
                         display: flex;
                         align-items: center;

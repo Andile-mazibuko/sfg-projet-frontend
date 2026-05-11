@@ -148,6 +148,7 @@ export class DashboardComponent implements OnInit {
       this.docService.getUserDocuments(user.id).subscribe((data: DocumentResponse[]) => {
         console.log("All docs", data)
         this.userDocuments = data
+        this.docService.sortDocuments(this.userDocuments)
         sessionStorage.setItem("documents", JSON.stringify(data))
         this.updateSampleData();
       })
@@ -187,7 +188,6 @@ export class DashboardComponent implements OnInit {
 
     return status
   }
-
 
   
 }

@@ -7,8 +7,8 @@
   <div class="documents">
     <div *ngFor="let doc of documents" class="document">
         <img src="assets/images/pdf2-svgrepo-com.svg" alt="" [style.width]="isFullScreen ? '5%': '12%'">
-        <div class="doc-content">
-            <div class="info" [style.minWidth]="isFullScreen ? '85%': '55%'">
+        <div class="doc-content" [style.border]="activeDoc?.document?.id == doc.id ? '1px dashed green' : 'none'">
+            <div class="info" [style.minWidth]="isFullScreen ? '75%': '55%'">
                 <h2>{{ doc.fileName}}</h2>
                 <div class="status">
                     {{ doc.status }}
@@ -19,13 +19,15 @@
                 </div>
                 
             </div>
-            <div *ngIf="activeDoc?.document?.id == doc.id" class="active-doc">
+            
+            <div *ngIf="!isProcessingFailed" class="actions">
+                <div *ngIf="activeDoc?.document?.id == doc.id" class="active-doc">
                 <div class="doc-status">
                     Active
                 </div>
             </div>
-            <div *ngIf="!isProcessingFailed" class="actions">
                 <button *ngIf="doc.status === 'Failed'" (click)="reprocessDocument(doc.id)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">smart_toy</mat-icon></button>
+                <button *ngIf="isFullScreen && activeDoc?.document?.id !== doc.id" (click)="activateDocument(doc)" class="active-btn"  [style.width]="isFullScreen ? '100px': '30px'">Set As Active</button>
                 <button (click)="openPdf(doc.id)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">visibility</mat-icon></button>
                 <button (click)="downloadPdf(doc)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">download</mat-icon></button>
                 <button  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon  [style.fontSize]="isFullScreen ? '25px': '18px'">delete</mat-icon></button>
