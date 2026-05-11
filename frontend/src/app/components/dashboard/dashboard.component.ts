@@ -13,6 +13,7 @@ import { SprintsComponent } from '../sprints/sprints.component';
 import { User } from '../../models/user';
 import { UserstoriesComponent } from "../userstories/userstories.component";
 import { TestCasesComponent } from "../test-cases/test-cases.component";
+import { Console } from 'node:console';
 
 @Component({
   selector: 'app-dashboard',
@@ -91,12 +92,14 @@ export class DashboardComponent implements OnInit {
   }
 
   onFileSelected(event: any): void {
+    this.allCompleted = false;
     const files: FileList = event.target.files;
     this.fileName = files[0].name;
     console.log('file name', this.fileName);
     this.uploadedFile = files[0];
   }
   uploadDocument(): void {
+    
     if (this.uploadedFile == null) {
       this.snackBar.open('No file uploaded', 'close', {
         duration: 2000,
@@ -129,6 +132,10 @@ export class DashboardComponent implements OnInit {
   getLastProcessedDocumentInfo(user_id: number){
    this.docService.getLastProcessedDocumentInfo(user_id).subscribe((data: any)=> {
     this.activeDoc = data
+    console.log('data', data.document.status);
+    if(data.document.status && data.document.status.toUpperCase() === "PROCESSED"){
+      this.allCompleted = true
+    }
     sessionStorage.setItem("active-doc",JSON.stringify(data))
 
    })
