@@ -39,7 +39,7 @@
                 <div class="doc-details">
                     <div class="doc">
                         <h3>{{ fileName || "No Document Uploaded" }}</h3>
-                        <span>Uploaded: 22-May-2026 08:00...</span>
+                        <!-- <span>Uploaded: 22-May-2026 08:00...</span> -->
                         <mat-progress-bar *ngIf="isFileLoading" mode="indeterminate"></mat-progress-bar>
                         <mat-progress-bar *ngIf="!isFileLoading" mode="determinate" value="0"></mat-progress-bar>
                     </div>
@@ -55,7 +55,7 @@
         </div>
         <div class="process-steps">
             <h2>Document generation flow</h2>
-            <mat-stepper #stepper>
+            <mat-stepper  #stepper [linear]="false">
                 <mat-step label="Upload"></mat-step>
                 <mat-step label="Process"></mat-step>
                 <mat-step label="User stories"></mat-step>

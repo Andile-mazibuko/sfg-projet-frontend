@@ -29,4 +29,8 @@ export class DocService {
   getUserDocuments(user_id: number):Observable<any>{
     return this.http.get(`${APP_CONFIG.apiUrl}/doc/user/docs/${user_id}`)
   }
+
+  repocessFailedDoc(doc_id: number):Observable<any>{
+    return this.http.get(`${APP_CONFIG.apiUrl}/doc/process/${doc_id}`)
+  }
 }

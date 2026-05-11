@@ -7,18 +7,22 @@ import { DocumentResponse } from '../../models/document';
 import { MatDialog } from '@angular/material/dialog';
 import { PdfViewerComponent } from '../pdf-viewer/pdf-viewer.component';
 import { DocService } from '../../services/doc.service';
+import { User } from '../../models/user';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-documents',
   standalone: true,
-  imports: [MatButtonModule, MatDividerModule, MatIconModule, CommonModule],
+  imports: [MatButtonModule, MatDividerModule, MatIconModule, CommonModule,MatProgressSpinnerModule],
   templateUrl: './documents.component.html',
   styleUrl: './documents.component.scss',
 })
 export class DocumentsComponent implements OnInit {
+  user: User = JSON.parse(sessionStorage.getItem("user") || "null")
   @Input() documents!: DocumentResponse[];
   @Input() isFullScreen!: boolean
   @Input() activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
+  isProcessingFailed: boolean = false
   constructor(
     private docService: DocService,
     private dialog: MatDialog,
@@ -33,6 +37,8 @@ export class DocumentsComponent implements OnInit {
       this.isFullScreen = true;
     }
 
+    console.log('Documents',this.documents)
+    
   }
 
   openPdf(id: number) {
@@ -63,6 +69,23 @@ export class DocumentsComponent implements OnInit {
 
       window.URL.revokeObjectURL(url);
     });
+  }
+
+  reprocessDocument(doc_id: number){
+    this.isProcessingFailed = true
+    this.docService.repocessFailedDoc(doc_id).subscribe((failedDoc: DocumentResponse)=>{
+      console.log('Prev failed: ', failedDoc)
+      // update user documents
+      this.docService.getUserDocuments(this.user.id!).subscribe((data: DocumentResponse[]) => {
+        this.documents = data
+        sessionStorage.setItem("documents", JSON.stringify(data))
+      })
+
+      if(failedDoc.status.toUpperCase() ==="PROCESSED"){
+        sessionStorage.setItem("active-doc", JSON.stringify(failedDoc))
+      }
+      this.isProcessingFailed = false
+    })
   }
 
 }

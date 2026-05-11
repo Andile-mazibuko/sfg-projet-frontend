@@ -1,5 +1,5 @@
 <div *ngIf="!isEmpty" class="sprints-container">
-    <div *ngIf="isFullScreen" class="intro-area">
+    <!-- <div *ngIf="isFullScreen" class="intro-area">
         <h1>Project Name </h1>
         <mat-form-field appearance="outline">
             <mat-label>Select Project</mat-label>
@@ -7,7 +7,7 @@
             <mat-option value="option">Option</mat-option>
             </mat-select>
         </mat-form-field>
-    </div>
+    </div> -->
   <div class="sprints">
     <!-- <div class="backlog">
       
@@ -44,10 +44,10 @@
 
       <div class="sp" *ngFor="let story of sprint.stories">
         <div [style.fontSize]="isFullScreen ? '20px': '15px'" class="prio">
-            H
+            {{ story.feature?.charAt(0) }}
         </div>
         <div class="sp-info">
-            <h2 [style.fontSize]="isFullScreen ? '14px': '11px'"> {{ story.feature}}...</h2>
+            <h2 [style.fontSize]="isFullScreen ? '14px': '11px'">{{ story.feature }}</h2>
             <div class="icon-info">
                 <mat-icon [style.fontSize]="isFullScreen ? '14px': '11px'">auto_stories</mat-icon>
             </div>

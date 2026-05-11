@@ -1,17 +1,23 @@
-import { Inject } from '@angular/core';
+import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { User } from '../models/user';
 
 export const authGuard: CanActivateFn = (route, state) => {
-  const router = Inject(Router)
-  const user: User = JSON.parse(sessionStorage.getItem('user') || '')
 
-  if(user){
-    return true
+  const router = inject(Router);
+
+  let user: User | null = null;
+
+  try {
+    user = JSON.parse(sessionStorage.getItem('user') || 'null');
+  } catch {
+    user = null;
   }
-  else{
-    router.navigate(['/login'])
+
+  if (user) {
+    return true;
   }
-  
+
+  router.navigate(['/login']);
   return false;
 };

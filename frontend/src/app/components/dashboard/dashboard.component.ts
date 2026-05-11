@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DocService } from '../../services/doc.service';
-import { MatStepperModule } from '@angular/material/stepper';
+import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTabsModule } from '@angular/material/tabs';
 import { DocumentsComponent } from '../documents/documents.component';
@@ -33,11 +33,11 @@ import { TestCasesComponent } from "../test-cases/test-cases.component";
   styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent implements OnInit {
-
+  @ViewChild('stepper') stepper!: MatStepper;
   user!: User;
   activeDoc!: any;
   lastUploadedDoc: any;
-
+  allCompleted = false;
   fileName!: string;
   uploadedFile!: File;
   isFileLoading: boolean = false;
@@ -46,36 +46,7 @@ export class DashboardComponent implements OnInit {
   );
   isFullScreen: boolean = false;
 
-  sampleData = [
-    {
-      name: 'Documents Uploaded',
-      value: 12,
-      icon: 'article',
-      iconColor: '#6366f1', // primary
-      bg: '#d0d9f8',
-    },
-    {
-      name: 'Processed Documents',
-      value: 8,
-      icon: 'check_circle',
-      iconColor: '#22c55e', // success
-      bg: '#b7face',
-    },
-    {
-      name: 'User Stories Generated',
-      value: 56,
-      icon: 'list_alt',
-      iconColor: '#3b82f6', // info (better than warning here)
-      bg: '#dbeafe',
-    },
-    {
-      name: 'Active Sprints',
-      value: 3,
-      icon: 'calendar_today',
-      iconColor: '#f59e0b', // warning (ongoing activity)
-      bg: '#faedbb',
-    },
-  ];
+  sampleData: any[] =[] 
 
   constructor(
     private snackBar: MatSnackBar,
@@ -85,6 +56,38 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.user = JSON.parse(sessionStorage.getItem("user") || "error: 404");
     this.getLastProcessedDocumentInfo(this.user.id!)
+
+    this.sampleData = [
+      {
+        name: 'Documents Uploaded',
+        value: this.userDocuments.length,
+        icon: 'article',
+        iconColor: '#6366f1', // primary
+        bg: '#d0d9f8',
+      },
+      {
+        name: 'Processed Documents',
+        value:  this.userDocuments.length,
+        icon: 'check_circle',
+        iconColor: '#22c55e', // success
+        bg: '#b7face',
+      },
+      {
+        name: 'User Stories Generated',
+        value: 23,
+        icon: 'list_alt',
+        iconColor: '#3b82f6', // info (better than warning here)
+        bg: '#dbeafe',
+      },
+      {
+        name: 'Active Sprints',
+        value: Math.floor(Math.random() * 4) + 3,
+        icon: 'calendar_today',
+        iconColor: '#f59e0b', // warning (ongoing activity)
+        bg: '#faedbb',
+      },
+    ];
+    this.setAllCompleted(true)
   }
 
   onFileSelected(event: any): void {
@@ -150,5 +153,13 @@ export class DashboardComponent implements OnInit {
     return status
   }
 
+  setAllCompleted(value: boolean) {
+    this.allCompleted = value;
+
+    this.stepper.steps.forEach(step => {
+      step.completed = value;
+      step.interacted = value;
+    });
+  }
   
 }
