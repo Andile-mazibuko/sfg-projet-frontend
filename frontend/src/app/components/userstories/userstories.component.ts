@@ -16,7 +16,9 @@ export class UserstoriesComponent implements OnInit{
   activeDocSprints!: any[]
 
   ngOnInit(): void {
-    this.activeDocSprints = JSON.parse(sessionStorage.getItem("active-doc")||"null").sprints
+    const activeDoc = JSON.parse(sessionStorage.getItem("active-doc") || "null");
+
+    this.activeDocSprints = activeDoc?.sprints || [];
     console.log('active doc', this.activeDocSprints)
   }
 }

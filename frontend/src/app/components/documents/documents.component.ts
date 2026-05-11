@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { MatButton, MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,7 +7,6 @@ import { DocumentResponse } from '../../models/document';
 import { MatDialog } from '@angular/material/dialog';
 import { PdfViewerComponent } from '../pdf-viewer/pdf-viewer.component';
 import { DocService } from '../../services/doc.service';
-import { EventEmitter } from 'stream';
 
 @Component({
   selector: 'app-documents',
@@ -19,7 +18,7 @@ import { EventEmitter } from 'stream';
 export class DocumentsComponent implements OnInit {
   @Input() documents!: DocumentResponse[];
   @Input() isFullScreen!: boolean
-  activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
+  @Input() activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
   constructor(
     private docService: DocService,
     private dialog: MatDialog,
