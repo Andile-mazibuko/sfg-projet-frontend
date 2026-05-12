@@ -43,7 +43,7 @@ export class AddNewSprintComponent implements OnInit{
     })
   }
   addNewSprint(): void{
-    console.log(this.newSprint);
+    // console.log(this.newSprint);
     
     if(this.newSprint.durationDays == 0 || this.newSprint.name == '' || this.newSprint.priority == ''){
       this.dialogRef.close(this.newSprint)

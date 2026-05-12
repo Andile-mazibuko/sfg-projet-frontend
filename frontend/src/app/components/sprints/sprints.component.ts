@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddNewSprintComponent } from '../add-new-sprint/add-new-sprint.component';
+import { Sprint } from '../../models/document';
 @Component({
   selector: 'app-sprints',
   standalone: true,
@@ -63,5 +64,10 @@ export class SprintsComponent implements OnInit {
       data: { activeDocSprints: this.activeDocSprints }
     });
 
+    dialogRef.afterClosed().subscribe((data: Sprint) =>{
+      // api call to create the sprint
+      
+      
+    })
   }
 }
