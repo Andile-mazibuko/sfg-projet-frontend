@@ -1,3 +1,9 @@
+*{
+    background-color: var(--bg);
+    color: var(--text) !important;
+}
+
+
 .features{
     .add-feature{
         display: flex;
@@ -49,4 +55,11 @@ mat-form-field {
     display: flex;
     justify-content: right;
     align-items: center;
+}
+.mat-mdc-table {
+    background-color: #f5f7fa !important;
+}
+
+mat-icon{
+    background-color: transparent !important;
 }

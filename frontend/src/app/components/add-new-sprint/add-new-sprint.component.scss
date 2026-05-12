@@ -1,5 +1,5 @@
 *{
-    // background-color: var(--bg);
+    background-color: var(--bg);
     color: var(--text) !important;
 }
 
@@ -53,4 +53,8 @@ h2{
 
 .save{
     color: white !important;
+}
+
+mat-icon{
+    background-color: transparent !important;
 }
