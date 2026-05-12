@@ -20,7 +20,8 @@
     flex: 1;
     height:100%;
     overflow: hidden;
-    overflow-y: scroll;
+    overflow-x: scroll;
+    width:100%;
     .intro-area{
         display: flex;
         justify-content: space-between;
@@ -36,7 +37,7 @@
     .sprints{
         display: flex;
         // flex-wrap: wrap;
-        justify-content: center;
+        // justify-content: center;
         width: 100% !important;
         overflow: hidden;
         overflow-y: scroll;
