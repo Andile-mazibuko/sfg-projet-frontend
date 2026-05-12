@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { MatFormFieldModule, MatLabel } from '@angular/material/form-field';
 import { MatDivider } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,6 +9,7 @@ import { UserStory } from '../../models/document';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 
 @Component({
@@ -32,10 +33,10 @@ export class AddFeatureComponent implements OnInit {
   userStories: UserStory[] = []
   newStory: UserStory = {feature: '',role:'', testCases: [], userStory:''}
 
-  constructor(private snackBar: MatSnackBar){}
+  constructor(private snackBar: MatSnackBar, private dialogRef: MatDialogRef<AddFeatureComponent>, @Inject(MAT_DIALOG_DATA) public data: any){}
   ngOnInit(): void {
     // add null
-    this.createEmptyRow();
+    // this.createEmptyRow();
   }
   addNewFeature(element: UserStory): void{
     if (
@@ -52,16 +53,20 @@ export class AddFeatureComponent implements OnInit {
 
   }
   createEmptyRow(){
-    this.userStories = [
-      {} as UserStory
-    ];
+    this.userStories = [...this.userStories,{} as UserStory];
   }
   isRowValid(element: any): boolean {
   return (
-    element.feature?.trim() !== '' &&
-    element.userStory?.trim() !== '' &&
-    element.role?.trim() !== ''
-  );
-}
+      element.feature?.trim() !== '' &&
+      element.userStory?.trim() !== '' &&
+      element.role?.trim() !== ''
+    );
+  }
 
+  closeDialog(): void{
+    this.dialogRef.close();
+  }
+  saveUserStories(){
+    this.dialogRef.close({data: this.userStories})
+  }
 }

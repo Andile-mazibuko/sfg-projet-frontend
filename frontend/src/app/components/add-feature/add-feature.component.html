@@ -1,9 +1,9 @@
 <div class="features">
     <h2>Feature / User Story</h2>
     <mat-divider></mat-divider>
-    <!-- <div class="add-feature">
+    <div class="add-feature">
         <button type="button" mat-button class="save" (click)="createEmptyRow()"><mat-icon>add</mat-icon>Add Feature</button>
-    </div> -->
+    </div>
     <div class="table">
         <table mat-table [dataSource]="userStories">
             
@@ -66,7 +66,8 @@
             <tr mat-row *matRowDef="let row; columns: tableColumns;"></tr>
         </table>
     </div>
-    <form action="">
-
-    </form>
+    <div class="buttons">
+        <button class="cancel" type="button" (click)="closeDialog()" mat-raised-button>Cancel</button>
+        <button class="save" type="button" (click)="saveUserStories()" mat-raised-button>Save</button>
+    </div>
 </div>

@@ -7,6 +7,7 @@ import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dial
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from "@angular/material/icon";
 import { AddFeatureComponent } from '../add-feature/add-feature.component';
+import { UserStory } from '../../models/document';
 
 @Component({
   selector: 'app-add-new-sprint',
@@ -31,14 +32,10 @@ export class AddNewSprintComponent implements OnInit{
     this.dialogRef.close()
   }
   openAddFeatures(){
-    this.dialog.open(
-      AddFeatureComponent,{
-        width: "600px",
-        // position: {
-        //   right: '100px'
-        // }
-        // disableClose: true,
+    this.dialog.open(AddFeatureComponent,{width: "600px",});
 
-      })
+    this.dialogRef.afterClosed().subscribe((data: UserStory[]) => {
+      console.log('Added Sprints: ', data)
+    })
   }
 }

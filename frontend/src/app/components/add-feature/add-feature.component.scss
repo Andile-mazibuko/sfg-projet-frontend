@@ -39,3 +39,14 @@ mat-form-field {
 .action{  
     color:#007780;
 }
+
+.save{
+    background-color: #007780 !important;
+    margin: 10px;
+}
+
+.buttons{
+    display: flex;
+    justify-content: right;
+    align-items: center;
+}
