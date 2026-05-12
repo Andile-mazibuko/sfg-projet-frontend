@@ -7,6 +7,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
 import { UserStory } from '../../models/document';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -19,7 +21,8 @@ import { CommonModule } from '@angular/common';
     MatInputModule,
     MatButtonModule,
     MatTableModule,
-    CommonModule
+    CommonModule,
+    FormsModule
 ],
   templateUrl: './add-feature.component.html',
   styleUrl: './add-feature.component.scss',
@@ -27,17 +30,38 @@ import { CommonModule } from '@angular/common';
 export class AddFeatureComponent implements OnInit {
   tableColumns: string[] = ["feature", "userStory", "role","action"];
   userStories: UserStory[] = []
-  
+  newStory: UserStory = {feature: '',role:'', testCases: [], userStory:''}
+
+  constructor(private snackBar: MatSnackBar){}
   ngOnInit(): void {
     // add null
+    this.createEmptyRow();
   }
-  addNewFeature(): void{
-    
+  addNewFeature(element: UserStory): void{
+    if (
+        this.newStory.feature === '' ||
+        this.newStory.role === '' ||
+        this.newStory.userStory === ''
+      ) {
+        this.snackBar.open("Fill in the requred fields", "close", {duration: 5000, verticalPosition: 'top' })
+        return;
+      }
+
+      this.userStories = [this.newStory,...this.userStories];
+      this.newStory = {feature: '',role:'', testCases: [], userStory:''}
+
   }
   createEmptyRow(){
     this.userStories = [
       {} as UserStory
     ];
   }
+  isRowValid(element: any): boolean {
+  return (
+    element.feature?.trim() !== '' &&
+    element.userStory?.trim() !== '' &&
+    element.role?.trim() !== ''
+  );
+}
 
 }

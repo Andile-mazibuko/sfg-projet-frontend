@@ -31,7 +31,7 @@ export interface TestCase {
 }
 
 export interface UserStory {
-  id: number;
+  id?: number;
   role: string;
   feature: string;
   userStory: string;
