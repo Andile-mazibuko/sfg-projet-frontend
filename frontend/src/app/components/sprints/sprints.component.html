@@ -58,7 +58,9 @@
             
         </div>
       </div>
-
+      <div *ngIf="isFullScreen" class="sp">
+        <button class="cancel" (click)="addNewFeature(sprint.id)" mat-button > <mat-icon>add</mat-icon>add new</button>
+      </div>
     </div>
     <!-- <div class="sprint">dsadsa</div> -->
   </div>

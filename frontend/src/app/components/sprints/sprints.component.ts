@@ -8,8 +8,9 @@ import { MatInputModule } from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddNewSprintComponent } from '../add-new-sprint/add-new-sprint.component';
-import { Sprint } from '../../models/document';
+import { Sprint, UserStory } from '../../models/document';
 import { DocService } from '../../services/doc.service';
+import { AddFeatureComponent } from '../add-feature/add-feature.component';
 @Component({
   selector: 'app-sprints',
   standalone: true,
@@ -71,6 +72,18 @@ export class SprintsComponent implements OnInit {
       this.docService.createSprint(this.activeDoc.document.id, data).subscribe((data: any)=>{
         console.log("Sucess: ", data)
       })
+    })
+  }
+
+  addNewFeature(sprint: number): void{
+    const dialogRef = this.dialog.open(AddFeatureComponent, {
+      width: '600px',
+      hasBackdrop: false,
+      data: { activeDocSprints: this.activeDocSprints }
+    });
+
+    dialogRef.afterClosed().subscribe((data: UserStory[])=>{
+      
     })
   }
 }
