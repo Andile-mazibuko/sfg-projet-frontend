@@ -7,10 +7,13 @@
     justify-content: right;
     button{
         background-color: #007780;
+        color: white !important;
         display: flex;
         justify-content: center;
         align-items: center;
-        
+        mat-icon{
+            color: white !important;
+        }
     }
 }
 .sprints-container{
