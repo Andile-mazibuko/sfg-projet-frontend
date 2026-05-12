@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { APP_CONFIG } from '../app.config';
 import { Observable } from 'rxjs';
-import { DocumentResponse } from '../models/document';
+import { DocumentResponse, Sprint } from '../models/document';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +14,9 @@ export class DocService {
   uploadDoc(body: any): Observable<any>{
     return this.http.post(`${APP_CONFIG.apiUrl}/doc/upload`,body)
   }
-
+  createSprint(doc_id: number, sprint: Sprint): Observable<any>{
+    return this.http.post(`${APP_CONFIG.apiUrl}/doc/add-sprints/${doc_id}`,sprint)
+  }
   getDocument(id: number) {
     return this.http.get(`${APP_CONFIG.apiUrl}/doc/pdf/${id}`, {
       responseType: 'arraybuffer'

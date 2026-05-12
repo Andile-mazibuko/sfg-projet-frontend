@@ -9,6 +9,7 @@ import {MatSelectModule} from '@angular/material/select';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddNewSprintComponent } from '../add-new-sprint/add-new-sprint.component';
 import { Sprint } from '../../models/document';
+import { DocService } from '../../services/doc.service';
 @Component({
   selector: 'app-sprints',
   standalone: true,
@@ -20,10 +21,11 @@ export class SprintsComponent implements OnInit {
 
   @Input() isFullScreen!: boolean
   @Input() activeDocSprints!: any 
+  activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
   priorities!: any[] 
   isEmpty: boolean = false
 
-  constructor(private dialog: MatDialog) {}
+  constructor(private dialog: MatDialog,private docService: DocService) {}
 
   ngOnInit(): void {
     if(this.isFullScreen == undefined){
@@ -66,8 +68,9 @@ export class SprintsComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((data: Sprint) =>{
       // api call to create the sprint
-      
-      
+      this.docService.createSprint(this.activeDoc.document.id, data).subscribe((data: any)=>{
+        console.log("Sucess: ", data)
+      })
     })
   }
 }

@@ -40,7 +40,7 @@
     <div class="sprint" *ngFor="let sprint of activeDocSprints?.sprints">
       
      <div class="top-area">
-        <h1 [style.fontSize]="isFullScreen ? '20px': '15px'"> Sprint-{{sprint.order}} </h1>
+        <h1 [style.fontSize]="isFullScreen ? '13px': '10px'"> {{sprint.name}} </h1>
         <div class="sprint-count" [style.fontSize]="isFullScreen ? '12px': '8px'" [ngClass]="getPriorityClass(sprint.priority)">
           {{ sprint.priority}}
         </div>
