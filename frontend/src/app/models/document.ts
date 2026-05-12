@@ -39,7 +39,7 @@ export interface UserStory {
 }
 
 export interface Sprint {
-  id: number;
+  id?: number;
   name: string;
   durationDays: number;
   stories: UserStory[];

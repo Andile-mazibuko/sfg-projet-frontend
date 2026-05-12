@@ -1,9 +1,9 @@
 <div class="features">
     <h2>Feature / User Story</h2>
     <mat-divider></mat-divider>
-    <div class="add-feature">
+    <!-- <div class="add-feature">
         <button type="button" mat-button class="save" (click)="createEmptyRow()"><mat-icon>add</mat-icon>Add Feature</button>
-    </div>
+    </div> -->
     <div class="table">
         <table mat-table [dataSource]="userStories">
             
@@ -15,7 +15,7 @@
                     
                     <ng-template #newFeature>
                         <mat-form-field appearance="outline">
-                            <input matInput placeholder="Add feature" [(ngModel)]="newStory.feature">
+                            <input matInput placeholder="Add feature" >
                         </mat-form-field>
                     </ng-template>
                 </td>

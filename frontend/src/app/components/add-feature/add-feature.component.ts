@@ -36,7 +36,7 @@ export class AddFeatureComponent implements OnInit {
   constructor(private snackBar: MatSnackBar, private dialogRef: MatDialogRef<AddFeatureComponent>, @Inject(MAT_DIALOG_DATA) public data: any){}
   ngOnInit(): void {
     // add null
-    // this.createEmptyRow();
+    this.createEmptyRow();
   }
   addNewFeature(element: UserStory): void{
     if (
@@ -67,6 +67,11 @@ export class AddFeatureComponent implements OnInit {
     this.dialogRef.close();
   }
   saveUserStories(){
-    this.dialogRef.close({data: this.userStories})
+    // TODO: Check if there's unsaved data
+    // remove the empty item
+    this.userStories = this.userStories.filter(item =>
+      Object.keys(item).length !== 0
+    );
+    this.dialogRef.close(this.userStories)
   }
 }

@@ -1,24 +1,24 @@
 <div class="form-container">
     <h2>Create New Sprint</h2>
     <mat-divider></mat-divider>
-    <form action="">
+    <div class="form">
         <mat-form-field appearance="outline">
             <mat-label>Sprint Name</mat-label>
-            <input matInput placeholder="Enter your first name" >
+            <input matInput placeholder="Enter New Sprint Name" [(ngModel)]="newSprint.name">
         </mat-form-field>
         <div class="inline-fileds">
             <mat-form-field appearance="outline">
             <mat-label>Duration</mat-label>
-            <input type="number" matInput placeholder="Enter your first name" >
+            <input type="number" matInput placeholder="Enter Sprint Duration" [(ngModel)]="newSprint.durationDays" >
         </mat-form-field>
         <mat-form-field appearance="outline">
-            <mat-label>Sprint Name</mat-label>
-            <input matInput placeholder="Enter your first name">
+            <mat-label>Order</mat-label>
+            <input matInput placeholder="Enter your first name" [(ngModel)]="newSprint.order">
         </mat-form-field>
         </div>
         <mat-form-field appearance="outline">
         <mat-label>Priority</mat-label>
-        <select matNativeControl required>
+        <select [(ngModel)]="newSprint.priority" matNativeControl required>
             <option value="HIGH">High</option>
             <option value="MEDIUM">Medium</option>
             <option value="LOW">Low</option>
@@ -29,7 +29,7 @@
         </div>
         <div class="buttons">
             <button class="cancel" type="button" (click)="closeDialog()" mat-raised-button>Cancel</button>
-            <button class="save" mat-raised-button>Save</button>
+            <button class="save" type="button" (click)="addNewSprint()" mat-raised-button>Save</button>
         </div>
-    </form>
+    </div>
 </div>
