@@ -3,9 +3,10 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from "@angular/material/button";
 import { MatDividerModule } from "@angular/material/divider";
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from "@angular/material/icon";
+import { AddFeatureComponent } from '../add-feature/add-feature.component';
 
 @Component({
   selector: 'app-add-new-sprint',
@@ -16,7 +17,7 @@ import { MatIconModule } from "@angular/material/icon";
 })
 export class AddNewSprintComponent implements OnInit{
 
-  constructor(
+  constructor(private dialog: MatDialog,
     public dialogRef: MatDialogRef<AddNewSprintComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
@@ -29,5 +30,15 @@ export class AddNewSprintComponent implements OnInit{
   closeDialog(): void{
     this.dialogRef.close()
   }
+  openAddFeatures(){
+    this.dialog.open(
+      AddFeatureComponent,{
+        width: "500px",
+        position: {
+          right: '100px'
+        }
+        // disableClose: true,
 
+      })
+  }
 }

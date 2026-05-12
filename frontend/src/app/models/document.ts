@@ -30,7 +30,7 @@ export interface TestCase {
   status: string;
 }
 
-export interface Story {
+export interface UserStory {
   id: number;
   role: string;
   feature: string;
@@ -42,7 +42,7 @@ export interface Sprint {
   id: number;
   name: string;
   durationDays: number;
-  stories: Story[];
+  stories: UserStory[];
   priority: string;
   order: number;
 }

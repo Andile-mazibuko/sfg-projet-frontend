@@ -25,24 +25,7 @@
         </select>
         </mat-form-field>
         <div class="features">
-            <div class="new-features">
-                <form action="" class="f-form">
-                    <mat-form-field appearance="outline">
-                        <mat-label>Feature</mat-label>
-                        <input matInput  type="text">
-                    </mat-form-field>
-                    <mat-form-field appearance="outline">
-                        <mat-label>User Role</mat-label>
-                        <input matInput  type="text">
-                    </mat-form-field>
-                    <mat-form-field appearance="outline">
-                        <mat-label>User Story</mat-label>
-                        <input matInput  type="text">
-                    </mat-form-field>
-                    <button class="save" mat-button><mat-icon>check_circle</mat-icon></button>
-                </form>
-            </div>
-            <div class="add-feature"><button class="save" type="button" mat-raised-button ><mat-icon>add</mat-icon> Add sprint</button></div>
+            <div class="add-feature"><button class="save" type="button" (click)="openAddFeatures()" mat-raised-button ><mat-icon>add</mat-icon> Add Feature</button></div>
         </div>
         <div class="buttons">
             <button class="cancel" type="button" (click)="closeDialog()" mat-raised-button>Cancel</button>

@@ -59,6 +59,7 @@ export class SprintsComponent implements OnInit {
   addNewSprint(): void{
     const dialogRef = this.dialog.open(AddNewSprintComponent, {
       width: '500px',
+      hasBackdrop: false,
       data: { activeDocSprints: this.activeDocSprints }
     });
 

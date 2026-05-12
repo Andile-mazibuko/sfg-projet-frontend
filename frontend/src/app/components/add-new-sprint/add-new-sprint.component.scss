@@ -5,7 +5,7 @@
 
 form{
     width: 100%;
-    padding: 10px;
+    // padding: 10px;
     display: block;
     gap: 10px;
     // background-color: red !important;
@@ -36,7 +36,7 @@ form{
 
     }
     .buttons{
-        margin-top: 10px !important;
+        margin: 10px auto !important;
         display: flex;
         justify-content: right;
         // background-color: red;
@@ -51,14 +51,3 @@ h2{
     text-align: center;
 }
 
-.cancel{
-    background-color: var(--border) !important;
-    margin-right: 5px !important;
-}
-.save{
-    background-color: #007780;
-    color: white !important;
-    mat-icon{
-        color: white !important;
-    }
-}
