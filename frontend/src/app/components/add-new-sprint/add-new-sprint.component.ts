@@ -33,10 +33,10 @@ export class AddNewSprintComponent implements OnInit{
   openAddFeatures(){
     this.dialog.open(
       AddFeatureComponent,{
-        width: "500px",
-        position: {
-          right: '100px'
-        }
+        width: "600px",
+        // position: {
+        //   right: '100px'
+        // }
         // disableClose: true,
 
       })

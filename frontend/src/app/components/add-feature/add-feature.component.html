@@ -2,28 +2,64 @@
     <h2>Feature / User Story</h2>
     <mat-divider></mat-divider>
     <div class="add-feature">
-        <button type="button" mat-button class="save"><mat-icon>add</mat-icon>Add</button>
+        <button type="button" mat-button class="save" (click)="createEmptyRow()"><mat-icon>add</mat-icon>Add Feature</button>
     </div>
     <div class="table">
         <table mat-table [dataSource]="userStories">
+            
             <ng-container matColumnDef="feature">
                 <th mat-header-cell *matHeaderCellDef> Feature</th>
-                <td mat-cell *matCellDef="let element"> {{element.feature}} </td>
+                
+                <td mat-cell *matCellDef="let element"> 
+                    <span *ngIf="element.feature; else newFeature">{{element.feature}} </span>
+                    
+                    <ng-template #newFeature>
+                        <mat-form-field appearance="outline">
+                            <input matInput placeholder="Add feature">
+                        </mat-form-field>
+                    </ng-template>
+                </td>
             </ng-container>
             
             <ng-container matColumnDef="userStory">
                 <th mat-header-cell *matHeaderCellDef> User Story</th>
-                <td mat-cell *matCellDef="let element"> {{element.userStory}} </td>
+                <td mat-cell *matCellDef="let element"> 
+                    <span *ngIf="element.userStory; else newFeature">{{element.userStory}} </span>
+                    
+                    <ng-template #newFeature>
+                        <mat-form-field appearance="outline">
+                            <input matInput placeholder="Add feature">
+                        </mat-form-field>
+                    </ng-template>
+                </td>
             </ng-container>
 
             <ng-container matColumnDef="role">
                 <th mat-header-cell *matHeaderCellDef> Role</th>
-                <td mat-cell *matCellDef="let element"> {{element.role}} </td>
+                
+                <td mat-cell *matCellDef="let element"> 
+                    <span *ngIf="element.role; else newFeature">{{element.role}} </span>
+                    
+                    <ng-template #newFeature>
+                        <mat-form-field appearance="outline">
+                            <input matInput placeholder="Add feature">
+                        </mat-form-field>
+                    </ng-template>
+                </td>
             </ng-container>
 
             <ng-container matColumnDef="action">
-                <th mat-header-cell *matHeaderCellDef> Action</th>
-                <td mat-cell *matCellDef="let element"> {{element.userStory}} </td>
+                <th mat-header-cell *matHeaderCellDef> Action </th>
+                <td mat-cell *matCellDef="let element">
+                    <button class="action" mat-icon-button color="primary">
+                        <mat-icon>check_circle</mat-icon>
+                    </button>
+
+                    <!-- <button mat-icon-button color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button> -->
+
+                </td>
             </ng-container>
             <tr mat-header-row *matHeaderRowDef="tableColumns"></tr>
             <tr mat-row *matRowDef="let row; columns: tableColumns;"></tr>
