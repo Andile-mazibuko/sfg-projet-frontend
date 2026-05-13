@@ -70,6 +70,7 @@ export class SprintsComponent implements OnInit {
     dialogRef.afterClosed().subscribe((data: Sprint) =>{
       // api call to create the sprint
       this.docService.createSprint(this.activeDoc.document.id, data).subscribe((data: any)=>{
+        this.activeDocSprints.sprints = [...this.activeDocSprints.sprints, data];
         console.log("Sucess: ", data)
       })
     })
