@@ -1,0 +1,42 @@
+*{
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+}
+
+.conf-container{
+    width: 100%;
+    display: block !important;
+    // padding: 10px;
+    h2{
+        font-size: 15px;
+        text-align: center;
+    }
+    .actions{
+        display: flex;
+        justify-content: center;
+        
+    }
+}
+
+.cancel{
+    background-color: var(--border) !important;
+    
+}
+.save{
+    background-color: #007780 !important;
+    color: white !important;
+    mat-icon{
+        color: white !important;
+    }
+}
+
+button{
+    margin: 5px !important;
+}
+
+mat-icon{
+    // 50px !important;
+    color: orange;
+}

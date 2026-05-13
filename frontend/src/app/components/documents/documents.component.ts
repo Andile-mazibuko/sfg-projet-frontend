@@ -10,6 +10,7 @@ import { DocService } from '../../services/doc.service';
 import { User } from '../../models/user';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ConfirmActionComponent } from '../confirm-action/confirm-action.component';
 
 @Component({
   selector: 'app-documents',
@@ -106,15 +107,20 @@ export class DocumentsComponent implements OnInit {
     })
   }
   deleteDoc(doc: DocumentResponse): void{
-    this.docService.deleteDoc(doc.id).subscribe((data: boolean) => {
+    const dialogRef = this.dialog.open(ConfirmActionComponent,{ width: "300px"})
+    dialogRef.afterClosed().subscribe((data: boolean)=>{
       if(data){
-        this.snackBar.open("Document Deleted", "close", { verticalPosition: 'top'})
-        this.documents = [...this.documents.filter((dc: DocumentResponse) => dc.id !== doc.id)]
-        
-        sessionStorage.setItem("documents", JSON.stringify(this.documents))
-        return;
+        this.docService.deleteDoc(doc.id).subscribe((data: boolean) => {
+          if(data){
+            this.snackBar.open("Document Deleted", "close", { verticalPosition: 'top'})
+            this.documents = [...this.documents.filter((dc: DocumentResponse) => dc.id !== doc.id)]
+            
+            sessionStorage.setItem("documents", JSON.stringify(this.documents))
+            return;
+          }
+          this.snackBar.open("Document not found", "close", { verticalPosition: 'top'})
+        })
       }
-      this.snackBar.open("Document not found", "close", { verticalPosition: 'top'})
     })
   }
 }
