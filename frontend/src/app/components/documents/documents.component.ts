@@ -109,11 +109,6 @@ export class DocumentsComponent implements OnInit {
     this.docService.deleteDoc(doc.id).subscribe((data: boolean) => {
       if(data){
         this.snackBar.open("Document Deleted", "close", { verticalPosition: 'top'})
-        const active = JSON.parse(sessionStorage.getItem("active") || "null")
-        // if(JSON.stringify(active.document) === JSON.stringify(doc)){
-        //   sessionStorage.removeItem("active-doc")
-        // }
-
         this.documents = [...this.documents.filter((dc: DocumentResponse) => dc.id !== doc.id)]
         
         sessionStorage.setItem("documents", JSON.stringify(this.documents))
