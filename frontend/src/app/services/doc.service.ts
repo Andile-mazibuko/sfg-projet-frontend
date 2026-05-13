@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { APP_CONFIG } from '../app.config';
 import { Observable } from 'rxjs';
-import { DocumentResponse, Sprint } from '../models/document';
+import { DocumentResponse, Sprint, UserStory } from '../models/document';
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +16,10 @@ export class DocService {
   }
   createSprint(doc_id: number, sprint: Sprint): Observable<any>{
     return this.http.post(`${APP_CONFIG.apiUrl}/doc/add-sprints/${doc_id}`,sprint)
+  }
+
+  saveUserStories(sprint_id: number, user_stories: UserStory[]): Observable<any>{
+    return this.http.post(`${APP_CONFIG.apiUrl}/doc/add/user-stories/${sprint_id}`,user_stories)
   }
   getDocument(id: number) {
     return this.http.get(`${APP_CONFIG.apiUrl}/doc/pdf/${id}`, {
