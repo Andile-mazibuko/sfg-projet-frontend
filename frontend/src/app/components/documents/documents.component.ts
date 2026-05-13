@@ -9,6 +9,7 @@ import { PdfViewerComponent } from '../pdf-viewer/pdf-viewer.component';
 import { DocService } from '../../services/doc.service';
 import { User } from '../../models/user';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-documents',
@@ -27,6 +28,7 @@ export class DocumentsComponent implements OnInit {
   constructor(
     private docService: DocService,
     private dialog: MatDialog,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -101,6 +103,23 @@ export class DocumentsComponent implements OnInit {
       sessionStorage.setItem("active-doc", JSON.stringify(newActiveDoc))
       this.activeDoc = newActiveDoc;
       this.activeDocChange.emit(newActiveDoc);
+    })
+  }
+  deleteDoc(doc: DocumentResponse): void{
+    this.docService.deleteDoc(doc.id).subscribe((data: boolean) => {
+      if(data){
+        this.snackBar.open("Document Deleted", "close", { verticalPosition: 'top'})
+        const active = JSON.parse(sessionStorage.getItem("active") || "null")
+        // if(JSON.stringify(active.document) === JSON.stringify(doc)){
+        //   sessionStorage.removeItem("active-doc")
+        // }
+
+        this.documents = [...this.documents.filter((dc: DocumentResponse) => dc.id !== doc.id)]
+        
+        sessionStorage.setItem("documents", JSON.stringify(this.documents))
+        return;
+      }
+      this.snackBar.open("Document not found", "close", { verticalPosition: 'top'})
     })
   }
 }

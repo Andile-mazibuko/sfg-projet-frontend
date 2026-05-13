@@ -30,7 +30,7 @@
                 <button *ngIf="isFullScreen && activeDoc?.document?.id !== doc.id" (click)="activateDocument(doc)" class="active-btn"  [style.width]="isFullScreen ? '100px': '30px'">Set As Active</button>
                 <button (click)="openPdf(doc.id)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">visibility</mat-icon></button>
                 <button (click)="downloadPdf(doc)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">download</mat-icon></button>
-                <button  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon  [style.fontSize]="isFullScreen ? '25px': '18px'">delete</mat-icon></button>
+                <button *ngIf="activeDoc?.document?.id !== doc.id" (click)="deleteDoc(doc)" [style.width]="isFullScreen ? '40px': '30px'"><mat-icon  [style.fontSize]="isFullScreen ? '25px': '18px'">delete</mat-icon></button>
             </div>
             <div *ngIf="isProcessingFailed" class="actions">
                 <mat-spinner [style.f]=""></mat-spinner>

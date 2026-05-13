@@ -14,6 +14,9 @@ export class DocService {
   uploadDoc(body: any): Observable<any>{
     return this.http.post(`${APP_CONFIG.apiUrl}/doc/upload`,body)
   }
+  deleteDoc(doc_id: number): Observable<boolean>{
+    return this.http.get<boolean>(`${APP_CONFIG.apiUrl}/doc/delete/${doc_id}`)
+  }
   createSprint(doc_id: number, sprint: Sprint): Observable<any>{
     return this.http.post(`${APP_CONFIG.apiUrl}/doc/add-sprints/${doc_id}`,sprint)
   }
