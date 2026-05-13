@@ -1,7 +1,7 @@
 <div class="cont">
   <div class="top">
     <h2>Documents</h2>
-    <button mat-button *ngIf="!isFullScreen" >View All</button>
+    <!-- <button mat-button *ngIf="!isFullScreen" >View All</button> -->
   </div>
   <mat-divider></mat-divider>
   <div class="documents">
@@ -21,7 +21,7 @@
             </div>
             
             <div *ngIf="!isProcessingFailed" class="actions">
-                <div *ngIf="activeDoc?.document?.id == doc.id" class="active-doc">
+            <div *ngIf="activeDoc?.document?.id == doc.id" class="active-doc">
                 <div class="doc-status">
                     Active
                 </div>
