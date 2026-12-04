@@ -1,5 +1,5 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { MatFormFieldModule, MatLabel } from '@angular/material/form-field';
+import { Component, OnInit } from '@angular/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDivider } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -9,7 +9,7 @@ import { UserStory } from '../../models/document';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatDialogRef } from '@angular/material/dialog';
 
 
 @Component({
@@ -33,9 +33,8 @@ export class AddFeatureComponent implements OnInit {
   userStories: UserStory[] = []
   newStory: UserStory = {feature: '',role:'', testCases: [], userStory:''}
 
-  constructor(private snackBar: MatSnackBar, private dialogRef: MatDialogRef<AddFeatureComponent>, @Inject(MAT_DIALOG_DATA) public data: any){}
+  constructor(private snackBar: MatSnackBar, private dialogRef: MatDialogRef<AddFeatureComponent>){}
   ngOnInit(): void {
-    // add null
     this.createEmptyRow();
   }
   addNewFeature(): void{
@@ -69,7 +68,6 @@ export class AddFeatureComponent implements OnInit {
   }
   saveUserStories(){
     // TODO: Check if there's unsaved data
-    // remove the empty item
     this.userStories = this.userStories.filter(item =>
       Object.keys(item).length !== 0
     );

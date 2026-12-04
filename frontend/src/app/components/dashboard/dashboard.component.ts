@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DocService } from '../../services/doc.service';
-import { MatStepper, MatStepperModule } from '@angular/material/stepper';
+import { MatStepperModule } from '@angular/material/stepper';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTabsModule } from '@angular/material/tabs';
 import { DocumentsComponent } from '../documents/documents.component';
@@ -13,7 +13,6 @@ import { SprintsComponent } from '../sprints/sprints.component';
 import { User } from '../../models/user';
 import { UserstoriesComponent } from "../userstories/userstories.component";
 import { TestCasesComponent } from "../test-cases/test-cases.component";
-import { Console } from 'node:console';
 import { ThemeService } from '../../services/theme.service';
 import { UserComponent } from '../user/user.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -40,10 +39,8 @@ import {MatBadgeModule} from '@angular/material/badge';
 })
 export class DashboardComponent implements OnInit {
  
-  @ViewChild('stepper') stepper!: MatStepper;
   user!: User;
   activeDoc!: any;
-  lastUploadedDoc: any;
   allCompleted = false;
   fileName!: string;
   uploadedFile!: File;
@@ -111,18 +108,6 @@ export class DashboardComponent implements OnInit {
       0
     ) || 0;
 
-  const testCaseCount =
-    this.activeDoc?.sprints?.reduce(
-      (total: number, sprint: any) =>
-        total +
-        (sprint.stories?.reduce(
-          (storyTotal: number, story: any) =>
-            storyTotal + (story.testCases?.length || 0),
-          0
-        ) || 0),
-      0
-    ) || 0;
-
     this.sampleData = [
       {
         name: 'Documents Uploaded',
@@ -180,8 +165,6 @@ export class DashboardComponent implements OnInit {
 
     this.isFileLoading = true;
     this.docService.uploadDoc(formData).subscribe((data: any) => {
-      this.lastUploadedDoc = data
-      
       // update user documents
       this.docService.getUserDocuments(user.id).subscribe((data: DocumentResponse[]) => {
         console.log("All docs", data)
@@ -214,8 +197,7 @@ export class DashboardComponent implements OnInit {
     this.updateSampleData();
   }
 
-  checkStatus(docId: number): string {
-    let status = ''
+  checkStatus(docId: number): void {
     setTimeout(()=>{
       this.docService.getDocumentInfo(docId).subscribe((data: DocumentResponse)=>{
         if(data.status.toUpperCase() != "PROCESSED"){
@@ -230,7 +212,6 @@ export class DashboardComponent implements OnInit {
       })
     },2000)
 
-    return status
   }
 
   

@@ -9,7 +9,7 @@ import {MatSelectModule} from '@angular/material/select';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
+import {MatSnackBar} from '@angular/material/snack-bar';
 import { AuthService } from '../../services/auth.service';
 import { UserLogin } from '../../models/user';
 import { Router } from '@angular/router';

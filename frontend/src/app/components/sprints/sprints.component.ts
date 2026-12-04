@@ -1,11 +1,7 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatTreeModule } from '@angular/material/tree';
+import { Component, Input, OnInit } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
-import { MatFormField, MatFormFieldModule } from "@angular/material/form-field";
-import { MatInputModule } from '@angular/material/input';
-import {MatSelectModule} from '@angular/material/select';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddNewSprintComponent } from '../add-new-sprint/add-new-sprint.component';
 import { Sprint, UserStory } from '../../models/document';
@@ -14,7 +10,7 @@ import { AddFeatureComponent } from '../add-feature/add-feature.component';
 @Component({
   selector: 'app-sprints',
   standalone: true,
-  imports: [MatButtonModule, MatIconModule, MatTreeModule, CommonModule, MatFormFieldModule,MatInputModule,MatSelectModule, MatDialogModule],
+  imports: [MatButtonModule, MatIconModule, CommonModule, MatDialogModule],
   templateUrl: './sprints.component.html',
   styleUrl: './sprints.component.scss',
 })
@@ -23,7 +19,6 @@ export class SprintsComponent implements OnInit {
   @Input() isFullScreen!: boolean
   @Input() activeDocSprints!: any 
   activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
-  priorities!: any[] 
   isEmpty: boolean = false
 
   constructor(private dialog: MatDialog,private docService: DocService) {}
@@ -68,7 +63,6 @@ export class SprintsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe((data: Sprint) =>{
-      // api call to create the sprint
       this.docService.createSprint(this.activeDoc.document.id, data).subscribe((data: any)=>{
         this.activeDocSprints.sprints = [...this.activeDocSprints.sprints, data];
         sessionStorage.setItem("active-doc", JSON.stringify(this.activeDocSprints))
@@ -80,8 +74,7 @@ export class SprintsComponent implements OnInit {
   addNewFeature(sprint: number): void{
     const dialogRef = this.dialog.open(AddFeatureComponent, {
       width: '600px',
-      hasBackdrop: false,
-      data: { activeDocSprints: this.activeDocSprints }
+      hasBackdrop: false
     });
 
     dialogRef.afterClosed().subscribe((data: UserStory[])=>{

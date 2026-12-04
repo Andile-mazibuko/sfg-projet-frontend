@@ -5,8 +5,6 @@ import { Injectable } from '@angular/core';
 })
 export class ThemeService {
 
-  constructor() { }
-
   toggleTheme(): void{
     const theme = localStorage.getItem('theme');
 
@@ -21,14 +19,3 @@ export class ThemeService {
     }
   }
 }
-
-  // toggleTheme(): void{
-  //   const theme = localStorage.getItem('theme');
-  //   if(theme == 'dark'){
-  //     localStorage.setItem('theme', 'light')
-  //     document.body.classList.remove('dark')
-  //     return
-  //   } 
-  //   localStorage.setItem('theme', 'dark')
-  //   this.themeService.toggleTheme();
-  // }

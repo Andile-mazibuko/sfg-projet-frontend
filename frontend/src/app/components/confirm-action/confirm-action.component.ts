@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { MatButton } from "@angular/material/button";
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from "@angular/material/icon";
 
 @Component({

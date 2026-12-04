@@ -2,25 +2,18 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule} from '@angular/material/divider';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatBadgeModule} from '@angular/material/badge';
 import { Router, RouterOutlet } from "@angular/router";
-import { MatDialog, MatDialogModule} from '@angular/material/dialog'
-import { UserComponent } from '../user/user.component';
-import { User } from '../../models/user';
 import { ThemeService } from '../../services/theme.service';
 @Component({
   selector: 'app-main',
   standalone: true,
-  imports: [MatDividerModule, MatIconModule, MatButtonModule, CommonModule, MatFormFieldModule, MatInputModule, MatBadgeModule, RouterOutlet,MatDialogModule],
+  imports: [MatDividerModule, MatIconModule, MatButtonModule, CommonModule, RouterOutlet],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss'
 })
 export class MainComponent implements OnInit {
 
-  user: User = JSON.parse(sessionStorage.getItem('user') || 'null');
   menuItems = [
     { label: 'Dashboard', route: '/dashboard', icon: 'home', isActive: true },
     { label: 'Documents', route: '/documents', icon: 'article', isActive: false },

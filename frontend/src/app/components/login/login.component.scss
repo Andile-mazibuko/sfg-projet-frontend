@@ -21,7 +21,6 @@
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   display: flex;
-  // flex-direction: column;
   justify-content: center;
   align-items: center;
   margin: auto;
@@ -32,8 +31,6 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  // justify-content: center;
-  // align-items: center;
 }
 .form-section {
   width: 40% !important;
@@ -44,7 +41,6 @@
   margin-top: 10%;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   border-radius: 10px;
-  // background-color: var(--accent);
 }
 h2 {
   text-align: center;
@@ -57,7 +53,6 @@ h2 {
   justify-content: center;
   align-items: center;
   width: 100%;
-  // background-color: red;
 }
 
 mat-form-field,
@@ -93,23 +88,6 @@ mat-divider {
 span {
   display: flex;
   align-items: start;
-}
-img {
-  position: relative;
-  width: 18px;
-  height: 18px;
-  // margin: auto 0;
-  object-fit: contain;
-}
-
-.create-account {
-//   background-color: red;
-  width: 100% !important;
-  margin: 5% 0;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  gap: 8px;
 }
 .create-account-btn{
     margin-top: 15px;
@@ -159,15 +137,3 @@ img {
 
 
 }
-.image-container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  img{
-    width: 20%;
-    height: auto;
-  }
-}
-
-

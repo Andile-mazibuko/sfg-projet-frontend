@@ -15,7 +15,6 @@ export class AuthService {
     const body = {
       email: user.email,
       password: user.password
-      // keepLoggedIn: user.keepLoggedIn
     };
     return this.http.post(`${APP_CONFIG.apiUrl}/user/login`, body);
   }

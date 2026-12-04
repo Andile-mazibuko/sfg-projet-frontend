@@ -5,15 +5,12 @@
 
 .form{
     width: 100%;
-    // padding: 10px;
     display: block;
     gap: 10px;
-    // background-color: red !important;
     mat-form-field{
         margin-top: 10px;
         width: 90%;
         margin-left: 5%;
-        // margin: auto;
     }
     .inline-fileds{
         margin-top: 10px !important;
@@ -39,7 +36,6 @@
         margin: 10px auto !important;
         display: flex;
         justify-content: right;
-        // background-color: red;
         margin: auto;
         width: 90%;
         
@@ -47,7 +43,6 @@
 }
 
 h2{
-    // background-color: red;
     text-align: center;
 }
 
