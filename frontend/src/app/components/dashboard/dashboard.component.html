@@ -11,7 +11,8 @@
                     <mat-icon matBadge="3">notifications</mat-icon>
                 </button>
                 <button class="notifications" (click)="toggleTheme()">
-                    <mat-icon>bedtime</mat-icon>
+                    <mat-icon *ngIf="theme == 'light' ">bedtime</mat-icon>
+                    <mat-icon *ngIf="theme == 'dark' ">sunny</mat-icon>
                 </button>
             </div>
             

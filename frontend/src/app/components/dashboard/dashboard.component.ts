@@ -17,6 +17,7 @@ import { Console } from 'node:console';
 import { ThemeService } from '../../services/theme.service';
 import { UserComponent } from '../user/user.component';
 import { MatDialog } from '@angular/material/dialog';
+import {MatBadgeModule} from '@angular/material/badge';
 
 @Component({
   selector: 'app-dashboard',
@@ -31,12 +32,14 @@ import { MatDialog } from '@angular/material/dialog';
     DocumentsComponent,
     SprintsComponent,
     UserstoriesComponent,
-    TestCasesComponent
+    TestCasesComponent, 
+    MatBadgeModule
 ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent implements OnInit {
+ 
   @ViewChild('stepper') stepper!: MatStepper;
   user!: User;
   activeDoc!: any;
@@ -45,6 +48,7 @@ export class DashboardComponent implements OnInit {
   fileName!: string;
   uploadedFile!: File;
   isFileLoading: boolean = false;
+  theme: string = localStorage.getItem('theme') || 'light';
   userDocuments: DocumentResponse[] = JSON.parse(
     sessionStorage.getItem('documents') || 'null',
   );
@@ -86,14 +90,10 @@ export class DashboardComponent implements OnInit {
       .join('');
   }
 
-    toggleTheme(): void{
-    const theme = localStorage.getItem('theme');
-    if(theme == 'dark'){
-      localStorage.setItem('theme', 'light')
-      document.body.classList.remove('dark')
-      return
-    } 
-    localStorage.setItem('theme', 'dark')
+  toggleTheme(): void {
+    const nextTheme = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', nextTheme);
+    this.theme = nextTheme;
     this.themeService.toggleTheme();
   }
 

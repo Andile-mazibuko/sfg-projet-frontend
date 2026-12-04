@@ -44,16 +44,19 @@
 
     .icons {
       display: flex;
-      gap: 14px;
+      gap: 8px;
       align-items: center;
       justify-content: center;
       width: 30%;
+      overflow: visible !important;
 
       .notifications {
         background-color: var(--bg);
         padding: 5px;
         border-radius: 5px;
         border: 1px solid var(--border);
+        overflow: visible !important;
+        cursor: pointer;
       }
     }
 
@@ -119,7 +122,7 @@ p {
 .cards-container {
   display: flex;
   gap: 5px;
-  margin: 10px 0 !important;
+  margin: 5px 0 !important;
   height: 12%;
   .card {
     background-color: var(--bg);
@@ -168,8 +171,9 @@ p {
         flex-direction: column;
         justify-content: center;
         p {
-          font-weight: 500;
+          font-weight: 600;
           margin: 0 !important;
+          color: var(--text);
         }
         h2 {
           margin: 0;
@@ -188,12 +192,12 @@ p {
 }
 
 .brd-details {
-  // margin-top: 10px;
   background-color: var(--bg);
   border-radius: 10px;
-  padding: 20px;
+  padding: 10px;
   display: flex;
   gap: 5px;
+  height: 15%;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   .pdf-upload {
     min-height: 150px;
@@ -242,17 +246,21 @@ p {
   margin-top: 15px;
   min-width: 450px;
   border-radius: 10px;
+  height: 100%;
+  gap: 10px;
   h2 {
     margin: 0 !important;
     font-weight: 500;
     font-size: medium;
     margin-left: 20px;
     padding-left: 20px;
+    height: 30px !important;
   }
   .info {
     display: flex;
     border-radius: 10px;
     border: 1px solid var(--border);
+    height: calc(100% - 40px);
     .doc-cont {
       padding: 20px;
       display: flex;
@@ -260,6 +268,7 @@ p {
       border-radius: 10px;
       margin: 10px 10px !important;
       border: 1px solid var(--border);
+      background-color: var(--tab-bg);
       .doc-image {
         width: 50px;
         border-radius: 10px;
@@ -307,6 +316,11 @@ mat-stepper {
   // color: red !important;
   border: 1px solid var(--border);
   border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100% - 40px);
+  
 }
 
 // Make the stepper unclickable
