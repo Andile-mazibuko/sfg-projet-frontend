@@ -12,17 +12,11 @@ import { MatDivider } from "@angular/material/divider";
 })
 export class TestCasesComponent implements OnInit{
   
-  userStories: any[] = []
   testCases: TestCase[] = []
 
   ngOnInit(): void {
     const sprints = JSON.parse(sessionStorage.getItem("active-doc") || "null")
     this.testCases = this.getAllTestCases(sprints)
-    console.log(sprints)
-  }
-
-  getActiveProjectUserStories(): void{
-
   }
   getAllTestCases(data: DocumentResponse): TestCase[] {
     return (data?.sprints ?? [])

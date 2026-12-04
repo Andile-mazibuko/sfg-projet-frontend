@@ -76,7 +76,6 @@ export class LoginComponent implements OnInit {
       });
   }
   createUserAccount(): void {
-    console.log(this.signUpformGroup.value);
     const pass = this.signUpformGroup.get('password')?.value;
     const confirmPass = this.signUpformGroup.get('confirmPassword')?.value;
 

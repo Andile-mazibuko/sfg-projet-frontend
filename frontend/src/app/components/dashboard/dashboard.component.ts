@@ -144,7 +144,6 @@ export class DashboardComponent implements OnInit {
     this.allCompleted = false;
     const files: FileList = event.target.files;
     this.fileName = files[0].name;
-    console.log('file name', this.fileName);
     this.uploadedFile = files[0];
   }
   uploadDocument(): void {
@@ -167,7 +166,6 @@ export class DashboardComponent implements OnInit {
     this.docService.uploadDoc(formData).subscribe((data: any) => {
       // update user documents
       this.docService.getUserDocuments(user.id).subscribe((data: DocumentResponse[]) => {
-        console.log("All docs", data)
         this.userDocuments = data
         this.docService.sortDocuments(this.userDocuments)
         sessionStorage.setItem("documents", JSON.stringify(data))
@@ -181,7 +179,6 @@ export class DashboardComponent implements OnInit {
   getLastProcessedDocumentInfo(user_id: number){
    this.docService.getLastProcessedDocumentInfo(user_id).subscribe((data: any)=> {
     this.activeDoc = data
-    console.log('data', data.document.status);
     if(data.document.status && data.document.status.toUpperCase() === "PROCESSED"){
       this.allCompleted = true
     }

@@ -1,9 +1,9 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from "@angular/material/button";
 import { MatDividerModule } from "@angular/material/divider";
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from "@angular/material/icon";
 import { AddFeatureComponent } from '../add-feature/add-feature.component';
@@ -24,14 +24,7 @@ export class AddNewSprintComponent implements OnInit{
   newSprint: Sprint = {name:'',order:0,durationDays: 0, priority:'',stories:[]}
 
   constructor(private dialog: MatDialog,private snackBar: MatSnackBar,
-    public dialogRef: MatDialogRef<AddNewSprintComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
-  ) {}
-
-  ngOnInit(): void {
-    
-  }
-
+    public dialogRef: MatDialogRef<AddNewSprintComponent>) {}
 
   closeDialog(): void{
     this.dialogRef.close()
@@ -43,14 +36,11 @@ export class AddNewSprintComponent implements OnInit{
     })
   }
   addNewSprint(): void{
-    // console.log(this.newSprint);
-    
     if(this.newSprint.durationDays == 0 || this.newSprint.name == '' || this.newSprint.priority == ''){
       this.dialogRef.close(this.newSprint)
       this.snackBar.open("Mising fields", "close", { duration: 5000, verticalPosition: 'top'})
       return
     }
-    // send back new sprint
     this.dialogRef.close(this.newSprint)
   }
 }

@@ -41,7 +41,6 @@ export class DocumentsComponent implements OnInit {
       this.isFullScreen = true;
     }
     this.docService.sortDocuments(this.documents)
-    console.log('Documents',this.documents)
     
   }
 
@@ -78,7 +77,6 @@ export class DocumentsComponent implements OnInit {
   reprocessDocument(doc_id: number){
     this.isProcessingFailed = true
     this.docService.repocessFailedDoc(doc_id).subscribe((failedDoc: DocumentResponse)=>{
-      console.log('Prev failed: ', failedDoc)
       // update user documents
       this.docService.getUserDocuments(this.user.id!).subscribe((data: DocumentResponse[]) => {
         this.documents = data
@@ -100,7 +98,6 @@ export class DocumentsComponent implements OnInit {
         document: doc,
         sprints: data
       }
-      console.log(newActiveDoc)
       sessionStorage.setItem("active-doc", JSON.stringify(newActiveDoc))
       this.activeDoc = newActiveDoc;
       this.activeDocChange.emit(newActiveDoc);

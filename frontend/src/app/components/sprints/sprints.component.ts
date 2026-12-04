@@ -58,15 +58,13 @@ export class SprintsComponent implements OnInit {
   addNewSprint(): void{
     const dialogRef = this.dialog.open(AddNewSprintComponent, {
       width: '500px',
-      hasBackdrop: false,
-      data: { activeDocSprints: this.activeDocSprints }
+      hasBackdrop: false
     });
 
     dialogRef.afterClosed().subscribe((data: Sprint) =>{
       this.docService.createSprint(this.activeDoc.document.id, data).subscribe((data: any)=>{
         this.activeDocSprints.sprints = [...this.activeDocSprints.sprints, data];
         sessionStorage.setItem("active-doc", JSON.stringify(this.activeDocSprints))
-        console.log("Sucess: ", data)
       })
     })
   }
@@ -79,7 +77,6 @@ export class SprintsComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((data: UserStory[])=>{
       if(data == null || data == undefined){
-        // snackbar
         return
       }
       this.docService.saveUserStories(sprint, data).subscribe((data: UserStory[]) => {

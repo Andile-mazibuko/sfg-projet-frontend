@@ -38,7 +38,6 @@ export class AddFeatureComponent implements OnInit {
     this.createEmptyRow();
   }
   addNewFeature(): void{
-    console.log(this.newStory)
     if (
         this.newStory.feature === '' ||
         this.newStory.role === '' ||
