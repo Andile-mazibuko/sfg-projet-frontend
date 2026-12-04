@@ -1,6 +1,9 @@
 <div class="router-container">
-    <h1>For You</h1>
-    <p>Here's what's happening with your Agile Artifacts today</p>
+    <div class="title-area">
+        <h1>Dashboard</h1>
+        <p>Here's what's happening with your Agile Artifacts today</p>
+    </div>
+    
     <div class="cards-container">
         <div class="card" *ngFor="let item of sampleData">
                 <div class="icon" [style.backgroundColor]="item.bg">

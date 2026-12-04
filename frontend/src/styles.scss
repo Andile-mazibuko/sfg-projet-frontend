@@ -44,7 +44,9 @@ body {
   width: 100%;
   top: 0;
   left: 0;
-  background-color: var(--surface);
+  // background-color: var(--surface);
+  margin: 0 !important;
+  padding: 0 !important;
 }
 .cancel{
     background-color: var(--border) !important;

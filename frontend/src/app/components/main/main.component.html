@@ -30,7 +30,7 @@
         </div>
     </div>
 
-    <div class="top-area">
+    <!-- <div class="top-area">
         <div class="profile">
             <button class="notifications">
                 <mat-icon matBadge="3">notifications</mat-icon>
@@ -39,17 +39,17 @@
                 <mat-icon>bedtime</mat-icon>
             </button>
             <div class="image-container">
-                <span>{{ user.userName!.split(" ")[0].charAt(0).toUpperCase() + user.userName!.split(" ")[1].charAt(0).toUpperCase() }}</span>
+                <span>{{ userInitials }}</span>
             </div>
             <div class="credentials">
-                <span>{{ user.userName || "User" }}</span>
+                <span>{{ displayName }}</span>
                 <p>{{ user.role  || ""}}</p>
             </div>
             <button mat-button (click)="openUserInfo()">
                 <mat-icon>keyboard_arrow_down</mat-icon>
             </button>
         </div>
-    </div>
+    </div> -->
     <div class="main-area">
         <router-outlet></router-outlet>
     </div>

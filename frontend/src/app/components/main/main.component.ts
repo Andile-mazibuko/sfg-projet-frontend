@@ -40,6 +40,19 @@ export class MainComponent implements OnInit {
     
   }
 
+  get displayName(): string {
+    return this.user?.userName || this.user?.fullName || this.user?.email || 'User';
+  }
+
+  get userInitials(): string {
+    return this.displayName
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(name => name.charAt(0).toUpperCase())
+      .join('');
+  }
+
   logOut(): void {
     sessionStorage.clear()
     this.router.navigate(['/login']);
