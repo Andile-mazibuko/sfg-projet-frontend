@@ -8,16 +8,75 @@
   height: 100%;
 }
 
-.title-area{
-  display: block;
+.title-area {
+  display: flex;
   margin: 0 !important;
+  height: 7vh;
+
+  .title-cont {
+    display: block;
+    width: 80%;
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      font-family: "Inter", sans-serif !important;
+    }
+    p{
+      font-size: 0.8rem;
+      font-weight: 400;
+      font-family: "Inter", sans-serif !important;
+      font-style: unset !important;
+    }
+    // background-color: yellow;
+  }
+
+  .profile {
+    // background-color: red;
+    width: 20%;
+    height: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin: auto 0 !important;
+    .credentials {
+      height: 60%;
+      display: block;
+      span {
+        padding: 0 !important;
+        margin: 0 !important;
+        font-weight: bold;
+      }
+    }
+
+    .image-container {
+      width: 40px;
+      height: 40px;
+      border-radius: 5px;
+      background-color: #007780;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: bold;
+      span {
+        color: #fff !important;
+      }
+    }
+
+    button {
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+    }
+  }
 }
 
 h1 {
   margin: 0 !important;
   margin-top: 10px !important;
   font-weight: 500;
-
 }
 p {
   color: var(--text-secondary);
@@ -113,7 +172,8 @@ p {
   }
 }
 
-.doc-info,.process-steps{
+.doc-info,
+.process-steps {
   display: block;
   margin-top: 15px;
   min-width: 450px;
@@ -150,7 +210,7 @@ p {
     }
     .upload-btn {
       margin: auto auto !important;
-      mat-icon{
+      mat-icon {
         color: #ffff;
       }
     }
@@ -178,45 +238,37 @@ p {
   }
 }
 
-
-
-
-mat-stepper{
-    background-color: var(--bg) !important;
-    // color: red !important;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    
-  }
+mat-stepper {
+  background-color: var(--bg) !important;
+  // color: red !important;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
 
 // Make the stepper unclickable
 ::ng-deep .mat-horizontal-stepper-header {
   pointer-events: none;
 }
 
-
-.app-data{
+.app-data {
   display: flex;
   gap: 10px;
   margin-top: 10px;
   flex: 1;
   height: 52%; // temp
   overflow: hidden;
-  .docs-container{
+  .docs-container {
     width: 30%;
     background-color: var(--bg);
     border-radius: 10px;
   }
 
-  .data{
+  .data {
     flex: 1;
     background-color: var(--bg);
     border-radius: 10px;
   }
-  
 }
-
-
 
 // stepper
 ::ng-deep .mat-step-label {
@@ -227,10 +279,9 @@ mat-stepper{
   // color: #00bcd4 !important;
 }
 
-
 // tabs
 ::ng-deep .mat-mdc-tab .mdc-tab__text-label {
-   color: var(--text) !important;
+  color: var(--text) !important;
 }
 
 /* Active tab */

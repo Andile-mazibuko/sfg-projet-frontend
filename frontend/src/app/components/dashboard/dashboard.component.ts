@@ -14,6 +14,9 @@ import { User } from '../../models/user';
 import { UserstoriesComponent } from "../userstories/userstories.component";
 import { TestCasesComponent } from "../test-cases/test-cases.component";
 import { Console } from 'node:console';
+import { ThemeService } from '../../services/theme.service';
+import { UserComponent } from '../user/user.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-dashboard',
@@ -52,6 +55,8 @@ export class DashboardComponent implements OnInit {
   constructor(
     private snackBar: MatSnackBar,
     private docService: DocService,
+    private themeService: ThemeService, 
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -69,6 +74,32 @@ export class DashboardComponent implements OnInit {
     }
   }
 
+  get displayName(): string {
+    return this.user?.userName || this.user?.fullName || this.user?.email || 'User';
+  }
+  get userInitials(): string {
+    return this.displayName
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(name => name.charAt(0).toUpperCase())
+      .join('');
+  }
+
+    toggleTheme(): void{
+    const theme = localStorage.getItem('theme');
+    if(theme == 'dark'){
+      localStorage.setItem('theme', 'light')
+      document.body.classList.remove('dark')
+      return
+    } 
+    localStorage.setItem('theme', 'dark')
+    this.themeService.toggleTheme();
+  }
+
+  openUserInfo(): void{
+    this.dialog.open(UserComponent,{ height: "35%",width: '16%',position:{top: "7vh",right: "1%"}})
+  }
   updateSampleData(): void {
     const processedDocsCount = this.userDocuments?.filter(doc => doc.status?.toUpperCase() === 'PROCESSED').length || 0;
       const sprintCount = this.activeDoc?.sprints?.length || 0;

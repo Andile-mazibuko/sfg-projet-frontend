@@ -34,24 +34,13 @@ export class MainComponent implements OnInit {
     
   ];
 
-  constructor(private router: Router,private dialog: MatDialog, private themeService: ThemeService) { }
+  constructor(private router: Router, private themeService: ThemeService) { }
   ngOnInit(): void {
     this.themeService.toggleTheme();
     
   }
 
-  get displayName(): string {
-    return this.user?.userName || this.user?.fullName || this.user?.email || 'User';
-  }
 
-  get userInitials(): string {
-    return this.displayName
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map(name => name.charAt(0).toUpperCase())
-      .join('');
-  }
 
   logOut(): void {
     sessionStorage.clear()
@@ -65,20 +54,6 @@ export class MainComponent implements OnInit {
     });
   }
 
-  toggleTheme(): void{
-    const theme = localStorage.getItem('theme');
-    if(theme == 'dark'){
-      localStorage.setItem('theme', 'light')
-      document.body.classList.remove('dark')
-      return
-    } 
-    localStorage.setItem('theme', 'dark')
-    this.themeService.toggleTheme();
-  }
-
-  openUserInfo(): void{
-    this.dialog.open(UserComponent,{ height: "35%",width: '16%',position:{top: "7vh",right: "1%"}})
-  }
 
 
 }
