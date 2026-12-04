@@ -6,35 +6,46 @@
         </div>
         
         <div class="profile">
-            <button class="notifications">
-                <mat-icon matBadge="3">notifications</mat-icon>
-            </button>
-            <button class="notifications" (click)="toggleTheme()">
-                <mat-icon>bedtime</mat-icon>
-            </button>
-            <div class="image-container">
-                <span>{{ userInitials }}</span>
+            <div class="icons">
+                <button class="notifications">
+                    <mat-icon matBadge="3">notifications</mat-icon>
+                </button>
+                <button class="notifications" (click)="toggleTheme()">
+                    <mat-icon>bedtime</mat-icon>
+                </button>
             </div>
-            <div class="credentials">
-                <span>{{ displayName }}</span>
-                <p>{{ user.role  || ""}}</p>
+            
+            <div class="user-profile">
+                <div class="image-container">
+                    <span>{{ userInitials }}</span>
+                </div>
+                <div class="credentials">
+                    <span>{{ displayName }}</span>
+                    <p>{{ user.role  || ""}}</p>
+                </div>
+                <button (click)="openUserInfo()">
+                    <mat-icon>keyboard_arrow_down</mat-icon>
+                </button>
             </div>
-            <button mat-button (click)="openUserInfo()">
-                <mat-icon>keyboard_arrow_down</mat-icon>
-            </button>
+            
         </div>
     </div>
     
     <div class="cards-container">
-        <div class="card" *ngFor="let item of sampleData">
-                <div class="icon" [style.backgroundColor]="item.bg">
-                <mat-icon [style.color]="item.iconColor" >{{item.icon}}</mat-icon>
+        <div class="card" *ngFor="let item of sampleData" [style.--card-accent]="item.iconColor">
+            <div class="color-design"></div>
+            <div class="content">
+                <div class="icon">
+                    <mat-icon>{{item.icon}}</mat-icon>
+                </div>
+                
+                <div class="text-area">
+                    <p>{{item.name}}</p>
+                    <h2>{{item.value}}</h2>
+                    <span class="subtext">{{item.subtext}}</span>
+                </div>
             </div>
             
-            <div class="text-area">
-                <p>{{item.name}}</p>
-                <h2>{{item.value}}</h2>
-            </div>
         </div>
     </div>
 

@@ -126,31 +126,31 @@ export class DashboardComponent implements OnInit {
     this.sampleData = [
       {
         name: 'Documents Uploaded',
+        subtext: 'Across your workspace',
         value: this.userDocuments == undefined? 0: this.userDocuments.length,
         icon: 'article',
-        iconColor: '#6366f1', // primary
-        bg: '#d0d9f8',
+        iconColor: '#2563EB',
       },
       {
         name: 'Processed Documents',
+        subtext: 'Successfully processed',
         value: processedDocsCount,
         icon: 'check_circle',
-        iconColor: '#22c55e', // success
-        bg: '#b7face',
+        iconColor: '#059669',
       },
       {
         name: 'User Stories Generated',
+        subtext: 'For the selected document',
         value: userStoryCount,
         icon: 'list_alt',
-        iconColor: '#3b82f6', // info (better than warning here)
-        bg: '#dbeafe',
+        iconColor: '#7C3AED',
       },
       {
         name: 'Active Sprints',
+        subtext: 'For the selected document',
         value: sprintCount,
         icon: 'calendar_today',
-        iconColor: '#f59e0b', // warning (ongoing activity)
-        bg: '#faedbb',
+        iconColor: '#D97706',
       },
     ];
   }
