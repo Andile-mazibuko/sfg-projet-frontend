@@ -247,7 +247,7 @@ p {
 .process-steps {
   display: block;
   margin-top: 15px;
-  min-width: 450px;
+  flex: 1;
   border-radius: 10px;
   height: 100%;
   gap: 10px;
