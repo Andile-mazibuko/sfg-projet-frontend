@@ -14,6 +14,7 @@
   display: flex;
   margin: 0 !important;
   height: 7vh;
+  margin-bottom: 20px !important;
 
   .title-cont {
     display: block;
@@ -323,15 +324,16 @@ mat-stepper {
 
 .app-data {
   display: flex;
-  gap: 10px;
+  gap: 5px;
   margin-top: 10px;
   flex: 1;
-  height: 52%; // temp
+  height: 60%; // temp
   overflow: hidden;
   .docs-container {
     width: 30%;
     background-color: var(--bg);
     border-radius: 10px;
+    
   }
 
   .data {

@@ -93,7 +93,7 @@ mat-divider{
     right: 0;
     width: 83%;
     height: 100vh;
-    background-color: var(--surface);
+    background: var(--bg-gradient) !important;
     padding: 0 !important;
     margin: 0 !important;
 }

@@ -3,19 +3,22 @@
 }
 
 
-/* You can add global styles to this file, and also import other style files */
 :root {
   --bg: #ffffff;
-  --surface: #f5f7fb;
+  --surface: #f8fafc;
   --text: #0f172a;
-  --text-secondary: #475569;
+  --text-secondary: #64748b;
   --border: #e2e8f0;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
   --tab-bg: #f1f5f9;
   --tab-active: #ffffff;
   --code-bg: #f1f5f9;
-  --bg-gradient: linear-gradient(135deg, #d6def7, #ffffff);
+  --bg-gradient:
+    radial-gradient(ellipse at 8% 8%, rgba(3, 86, 97, 0.08), transparent 45%),
+    radial-gradient(ellipse at 92% 12%, rgba(0, 104, 43, 0.07), transparent 44%),
+    radial-gradient(ellipse at 72% 100%, rgba(5, 20, 151, 0.06), transparent 48%),
+    linear-gradient(135deg, #f8fafc 0%, #eff8ff 52%, #f8fafc 100%);
 }
 body.dark {
   --bg: #0f172a;
@@ -31,9 +34,8 @@ body.dark {
   --bg-gradient: linear-gradient(135deg, #1e293b, #0f172a);
 }
 body {
-  font-family: "Inter", sans-serif;
-  background: var(--bg);
-  // background: var(--bg-gradient);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--bg-gradient);
   color: var(--text);
   margin: 0;
   padding: 20px;
@@ -44,7 +46,6 @@ body {
   width: 100%;
   top: 0;
   left: 0;
-  // background-color: var(--surface);
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -53,11 +54,11 @@ body {
     margin-right: 5px !important;
 }
 .save{
-    background-color: #007780 !important;
+    background-color: var(--accent) !important;
     color: white !important;
     mat-icon{
         color: white !important;
     }
 }
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+

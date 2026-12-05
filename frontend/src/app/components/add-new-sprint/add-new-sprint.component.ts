@@ -19,7 +19,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './add-new-sprint.component.html',
   styleUrl: './add-new-sprint.component.scss'
 })
-export class AddNewSprintComponent implements OnInit{
+export class AddNewSprintComponent{
 
   newSprint: Sprint = {name:'',order:0,durationDays: 0, priority:'',stories:[]}
 
