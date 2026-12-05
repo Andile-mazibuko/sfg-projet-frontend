@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { UserLogin } from '../models/user';
 import { APP_CONFIG } from '../app.config';
+import { Router } from '@angular/router';
+
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +19,11 @@ export class AuthService {
       password: user.password
     };
     return this.http.post(`${APP_CONFIG.apiUrl}/user/login`, body);
+  }
+
+  logout(router: Router): void {
+    sessionStorage.clear();
+    router.navigate(['/login']);
   }
   createAccount(user: any): Observable<any> {
     const body = {

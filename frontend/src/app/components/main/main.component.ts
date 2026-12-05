@@ -5,6 +5,7 @@ import { MatDividerModule} from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterOutlet } from "@angular/router";
 import { ThemeService } from '../../services/theme.service';
+import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'app-main',
   standalone: true,
@@ -27,7 +28,7 @@ export class MainComponent implements OnInit {
     
   ];
 
-  constructor(private router: Router, private themeService: ThemeService) { }
+  constructor(private router: Router, private authService: AuthService, private themeService: ThemeService) { }
   ngOnInit(): void {
     this.themeService.toggleTheme();
     
@@ -35,9 +36,8 @@ export class MainComponent implements OnInit {
 
 
 
-  logOut(): void {
-    sessionStorage.clear()
-    this.router.navigate(['/login']);
+  logOut(router: Router): void {
+    this.authService.logout(router);
   }
 
   navigateTo(route: string): void {
