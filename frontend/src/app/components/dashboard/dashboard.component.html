@@ -58,10 +58,9 @@
                     <mat-icon>cloud_upload</mat-icon>
                     <p>{{ fileName ? fileName: "No file chosen yet" }}</p>
                 </div>
-            <input type="file" accept="application/pdf" mat-raised-button color="primary" #fileInput hidden (change)="onFileSelected($event)">
-            <button mat-raised-button (click)="fileInput.click()">Choose File</button>
-            
-        </div>
+                <input type="file" accept="application/pdf" mat-raised-button color="primary" #fileInput hidden (change)="onFileSelected($event)">
+                <button mat-raised-button (click)="fileInput.click()">Choose File</button>
+            </div>
         </div>
 
         <div class="doc-info">

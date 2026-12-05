@@ -195,37 +195,45 @@ p {
   gap: 5px;
   height: 15%;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  .pdf-upload {
-    min-height: 150px;
-    min-width: 180px;
-    border: 1px dashed var(--border);
+  
+  .pdf { 
+    background-color: var(--bg);
+    width: 15%;
+    height: 100%;
     border-radius: 10px;
-    background-color: var(--tab-bg);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    .file-content {
+    padding: 2px;
+    
+    .pdf-upload {
+      height: 80%;
+      width: 100%;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background-color: var(--tab-bg);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 10px;
-      mat-icon {
-        font-size: 40px;
-        height: 70%;
-        width: 100%;
-        color: var(--text-secondary) !important;
+      .file-content {
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
-      }
-      p {
-        color: var(--text-secondary);
-        font-style: italic;
-        margin: 0 !important;
-
-        width: 100%;
+        gap: 10px;
+        mat-icon {
+          font-size: 40px;
+          height: 70%;
+          width: 100%;
+          color: var(--text-secondary) !important;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        p {
+          color: var(--text-secondary);
+          font-style: italic;
+          margin: 0 !important;
+          width: 100%;
+        }
       }
     }
   }
