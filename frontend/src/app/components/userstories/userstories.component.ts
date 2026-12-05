@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, Input, OnInit, signal } from '@angular/core';
 import {MatExpansionModule} from '@angular/material/expansion';
 import { MatDivider } from "@angular/material/divider";
 
@@ -11,6 +11,7 @@ import { MatDivider } from "@angular/material/divider";
   styleUrl: './userstories.component.scss'
 })
 export class UserstoriesComponent implements OnInit{
+  @Input() isFullScreen = true;
   readonly panelOpenState = signal(false);
   activeDocSprints!: any[]
 

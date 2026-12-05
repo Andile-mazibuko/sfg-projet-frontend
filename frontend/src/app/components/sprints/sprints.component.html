@@ -1,4 +1,11 @@
 
+<div *ngIf="isFullScreen" class="title-area">
+  <div class="title-cont">
+    <h1>Sprints</h1>
+    <p>Organize work into sprints and track story progress.</p>
+  </div>
+</div>
+
 <div *ngIf="isFullScreen" class="top-area">
   <button mat-raised-button (click)="addNewSprint()"><mat-icon>add</mat-icon> Add sprint</button>
 </div>

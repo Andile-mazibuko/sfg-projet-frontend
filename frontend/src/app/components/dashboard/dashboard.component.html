@@ -108,8 +108,8 @@
         <div class="data">
             <mat-tab-group>
                 <mat-tab label="Sprints"> <app-sprints  [isFullScreen]="isFullScreen" [activeDocSprints]="activeDoc"></app-sprints> </mat-tab>
-                <mat-tab label="Test cases"> <app-test-cases></app-test-cases> </mat-tab>
-                <mat-tab label="User Stories"> <app-userstories></app-userstories> </mat-tab>
+                <mat-tab label="Test cases"> <app-test-cases [isFullScreen]="false"></app-test-cases> </mat-tab>
+                <mat-tab label="User Stories"> <app-userstories [isFullScreen]="false"></app-userstories> </mat-tab>
             </mat-tab-group>
         </div>
     </div>

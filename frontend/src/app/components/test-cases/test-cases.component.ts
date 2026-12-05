@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import {MatCardModule} from '@angular/material/card';
 import { CommonModule } from '@angular/common';
 import { DocumentResponse, TestCase } from '../../models/document';
@@ -11,6 +11,7 @@ import { MatDivider } from "@angular/material/divider";
   styleUrl: './test-cases.component.scss'
 })
 export class TestCasesComponent implements OnInit{
+  @Input() isFullScreen = true;
   
   testCases: TestCase[] = []
 

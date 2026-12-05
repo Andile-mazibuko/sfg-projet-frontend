@@ -1,3 +1,10 @@
+<div *ngIf="isFullScreen" class="title-area">
+  <div class="title-cont">
+    <h1>User Stories</h1>
+    <p>Review the user stories generated from your active document.</p>
+  </div>
+</div>
+
 <div class="us-containter">
   <mat-expansion-panel 
   *ngFor="let item of activeDocSprints; let i = index"

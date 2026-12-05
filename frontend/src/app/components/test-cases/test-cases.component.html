@@ -1,3 +1,10 @@
+<div *ngIf="isFullScreen" class="title-area">
+  <div class="title-cont">
+    <h1>Test Cases</h1>
+    <p>Review test steps and results generated for your user stories.</p>
+  </div>
+</div>
+
 <div class="testcases-container">
   <mat-card class="testcase-card" *ngFor="let tc of testCases">
     <div class="top-section">
