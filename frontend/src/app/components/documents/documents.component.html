@@ -1,35 +1,87 @@
 <div class="cont">
-  <div class="top">
-    <h2>Documents</h2>
-  </div>
-  <mat-divider></mat-divider>
-  <div class="documents">
-    <div *ngFor="let doc of documents" [style.border]="activeDoc?.document?.id == doc.id ? '1.5px dashed #0ea5e9' : 'none'" class="document" (click)="activateDocument(doc)">
-        <img src="assets/images/pdf2-svgrepo-com.svg" alt="" [style.width]="isFullScreen ? '5%': '12%'">
-        <div class="doc-content">
-            <div class="info" [style.minWidth]="isFullScreen ? '75%': '55%'">
-                <h2>{{ doc.fileName}}</h2>
-                <div class="status">
-                    {{ doc.status }}
-                </div>
-                <div class="date-and-name">
-                    <span>{{ doc.uploadDate | date:'mediumDate' }}</span>
-                    <span>{{ doc.userName }}</span>
-                </div>
-                
-            </div>
-            
-            <div *ngIf="!isProcessingFailed" class="actions">
-                <button *ngIf="doc.status === 'Failed'" (click)="$event.stopPropagation(); reprocessDocument(doc.id)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">smart_toy</mat-icon></button>
-                <button *ngIf="isFullScreen && activeDoc?.document?.id !== doc.id" (click)="$event.stopPropagation(); activateDocument(doc)" class="active-btn"  [style.width]="isFullScreen ? '100px': '30px'">Set As Active</button>
-                <button (click)="$event.stopPropagation(); openPdf(doc.id)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">visibility</mat-icon></button>
-                <button (click)="$event.stopPropagation(); downloadPdf(doc)"  [style.width]="isFullScreen ? '40px': '30px'"><mat-icon [style.fontSize]="isFullScreen ? '25px': '18px'">download</mat-icon></button>
-                <button *ngIf="activeDoc?.document?.id !== doc.id" (click)="$event.stopPropagation(); deleteDoc(doc)" [style.width]="isFullScreen ? '40px': '30px'"><mat-icon  [style.fontSize]="isFullScreen ? '25px': '18px'">delete</mat-icon></button>
-            </div>
-            <div *ngIf="isProcessingFailed" class="actions">
-                <mat-spinner [style.f]=""></mat-spinner>
-            </div>
-        </div>
+  <div class="title-area">
+    <div class="title-cont">
+      <h1>Documents</h1>
+      <p>Here's what's happening with your Agile Artifacts today</p>
     </div>
+  </div>
 
+  <mat-divider></mat-divider>
+  
+  <div class="documents">
+    <div
+      *ngFor="let doc of documents"
+      [style.border]="
+        activeDoc?.document?.id == doc.id ? '1.5px dashed #0ea5e9' : 'none'
+      "
+      class="document"
+      (click)="activateDocument(doc)"
+    >
+      <img
+        src="assets/images/pdf2-svgrepo-com.svg"
+        alt=""
+        [style.width]="isFullScreen ? '5%' : '12%'"
+      />
+      <div class="doc-content">
+        <div class="info" [style.minWidth]="isFullScreen ? '75%' : '55%'">
+          <h2>{{ doc.fileName }}</h2>
+          <div class="status">
+            {{ doc.status }}
+          </div>
+          <div class="date-and-name">
+            <span>{{ doc.uploadDate | date: "mediumDate" }}</span>
+            <span>{{ doc.userName }}</span>
+          </div>
+        </div>
+
+        <div *ngIf="!isProcessingFailed" class="actions">
+          <button
+            *ngIf="doc.status === 'Failed'"
+            (click)="$event.stopPropagation(); reprocessDocument(doc.id)"
+            [style.width]="isFullScreen ? '40px' : '30px'"
+          >
+            <mat-icon [style.fontSize]="isFullScreen ? '25px' : '18px'"
+              >smart_toy</mat-icon
+            >
+          </button>
+          <button
+            *ngIf="isFullScreen && activeDoc?.document?.id !== doc.id"
+            (click)="$event.stopPropagation(); activateDocument(doc)"
+            class="active-btn"
+            [style.width]="isFullScreen ? '100px' : '30px'"
+          >
+            Set As Active
+          </button>
+          <button
+            (click)="$event.stopPropagation(); openPdf(doc.id)"
+            [style.width]="isFullScreen ? '40px' : '30px'"
+          >
+            <mat-icon [style.fontSize]="isFullScreen ? '25px' : '18px'"
+              >visibility</mat-icon
+            >
+          </button>
+          <button
+            (click)="$event.stopPropagation(); downloadPdf(doc)"
+            [style.width]="isFullScreen ? '40px' : '30px'"
+          >
+            <mat-icon [style.fontSize]="isFullScreen ? '25px' : '18px'"
+              >download</mat-icon
+            >
+          </button>
+          <button
+            *ngIf="activeDoc?.document?.id !== doc.id"
+            (click)="$event.stopPropagation(); deleteDoc(doc)"
+            [style.width]="isFullScreen ? '40px' : '30px'"
+          >
+            <mat-icon [style.fontSize]="isFullScreen ? '25px' : '18px'"
+              >delete</mat-icon
+            >
+          </button>
+        </div>
+        <div *ngIf="isProcessingFailed" class="actions">
+          <mat-spinner [style.f]=""></mat-spinner>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
