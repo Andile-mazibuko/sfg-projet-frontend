@@ -7,6 +7,7 @@ import { DocumentResponse, Sprint } from '../../models/document';
 import { MatDialog } from '@angular/material/dialog';
 import { PdfViewerComponent } from '../pdf-viewer/pdf-viewer.component';
 import { DocService } from '../../services/doc.service';
+import { SharedService } from '../../services/shared.service';
 import { User } from '../../models/user';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -20,7 +21,7 @@ import { ConfirmActionComponent } from '../confirm-action/confirm-action.compone
   styleUrl: './documents.component.scss',
 })
 export class DocumentsComponent implements OnInit {
-  user: User = JSON.parse(sessionStorage.getItem("user") || "null")
+  user: User | null = null;
   @Input() documents!: DocumentResponse[];
   @Input() isFullScreen!: boolean
   @Input() activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
@@ -29,10 +30,12 @@ export class DocumentsComponent implements OnInit {
   constructor(
     private docService: DocService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private sharedService: SharedService
   ) {}
 
   ngOnInit(): void {
+    this.user = this.sharedService.getUserFromSession();
     
     if (!this.documents) {
       this.documents = JSON.parse(sessionStorage.getItem('documents') || '');
@@ -78,7 +81,7 @@ export class DocumentsComponent implements OnInit {
     this.isProcessingFailed = true
     this.docService.repocessFailedDoc(doc_id).subscribe((failedDoc: DocumentResponse)=>{
       // update user documents
-      this.docService.getUserDocuments(this.user.id!).subscribe((data: DocumentResponse[]) => {
+      this.docService.getUserDocuments(this.user!.id!).subscribe((data: DocumentResponse[]) => {
         this.documents = data
         sessionStorage.setItem("documents", JSON.stringify(data))
       })

@@ -1,11 +1,11 @@
 <div class="user-container">
     <div class="top">
         <div class="img-container">
-            <span>AL</span>
+            <span>{{ sharedService.getUserInitials(user) }}</span>
         </div>
         <div class="user-info">
-            <span class="name">Alex L.</span>
-            <span class="email">alex_gmail.com</span>
+            <span class="name">{{ user?.userName }}</span>
+            <span class="email">{{ user?.email }}</span>
         </div>
     </div>
 

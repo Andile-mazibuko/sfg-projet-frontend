@@ -14,6 +14,7 @@ import { User } from '../../models/user';
 import { UserstoriesComponent } from "../userstories/userstories.component";
 import { TestCasesComponent } from "../test-cases/test-cases.component";
 import { ThemeService } from '../../services/theme.service';
+import { SharedService } from '../../services/shared.service';
 import { UserComponent } from '../user/user.component';
 import { MatDialog } from '@angular/material/dialog';
 import {MatBadgeModule} from '@angular/material/badge';
@@ -39,7 +40,7 @@ import {MatBadgeModule} from '@angular/material/badge';
 })
 export class DashboardComponent implements OnInit {
  
-  user!: User;
+  user: User | null = null;
   activeDoc!: any;
   allCompleted = false;
   fileName!: string;
@@ -57,11 +58,12 @@ export class DashboardComponent implements OnInit {
     private snackBar: MatSnackBar,
     private docService: DocService,
     private themeService: ThemeService, 
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    public sharedService: SharedService
   ) {}
 
   ngOnInit(): void {
-    this.user = JSON.parse(sessionStorage.getItem("user") || "error: 404");
+    this.user = this.sharedService.getUserFromSession();
     this.activeDoc = JSON.parse(sessionStorage.getItem("active-doc") || "null");
 
 
@@ -70,23 +72,14 @@ export class DashboardComponent implements OnInit {
         this.allCompleted = true;
       }
       this.updateSampleData();
-    } else {
-      this.getLastProcessedDocumentInfo(this.user.id!);
+    } else if (this.user?.id) {
+      this.getLastProcessedDocumentInfo(this.user.id);
     }
   }
 
   get displayName(): string {
     return this.user?.userName || this.user?.fullName || this.user?.email || 'User';
   }
-  get userInitials(): string {
-    return this.displayName
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map(name => name.charAt(0).toUpperCase())
-      .join('');
-  }
-
   toggleTheme(): void {
     const nextTheme = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
     localStorage.setItem('theme', nextTheme);
@@ -95,7 +88,7 @@ export class DashboardComponent implements OnInit {
   }
 
   openUserInfo(): void{
-    this.dialog.open(UserComponent,{ height: "26%",width: '13%',position:{top: "calc(7vh + 5px)",right: "1%"}})
+    this.dialog.open(UserComponent,{ height: "26%",width: '15%',position:{top: "calc(7vh + 5px)",right: "1%"}})
   }
   updateSampleData(): void {
     const processedDocsCount = this.userDocuments?.filter(doc => doc.status?.toUpperCase() === 'PROCESSED').length || 0;
@@ -156,7 +149,15 @@ export class DashboardComponent implements OnInit {
       return;
     }
 
-    const user = JSON.parse(sessionStorage.getItem('user') || 'null');
+    const user = this.sharedService.getUserFromSession();
+    if (!user?.id) {
+      this.snackBar.open('Unable to identify the current user', 'close', {
+        duration: 2000,
+        verticalPosition: 'bottom',
+      });
+      return;
+    }
+
     const formData = new FormData();
 
     formData.append('file', this.uploadedFile);
@@ -165,7 +166,7 @@ export class DashboardComponent implements OnInit {
     this.isFileLoading = true;
     this.docService.uploadDoc(formData).subscribe((data: any) => {
       // update user documents
-      this.docService.getUserDocuments(user.id).subscribe((data: DocumentResponse[]) => {
+      this.docService.getUserDocuments(user.id!).subscribe((data: DocumentResponse[]) => {
         this.userDocuments = data
         this.docService.sortDocuments(this.userDocuments)
         sessionStorage.setItem("documents", JSON.stringify(data))

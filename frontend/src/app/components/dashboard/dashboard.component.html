@@ -18,11 +18,11 @@
             
             <div class="user-profile">
                 <div class="image-container">
-                    <span>{{ userInitials }}</span>
+                    <span>{{ sharedService.getUserInitials(user) }}</span>
                 </div>
                 <div class="credentials">
                     <span>{{ displayName }}</span>
-                    <p>{{ user.role  || ""}}</p>
+                    <p>{{ user?.role || ""}}</p>
                 </div>
                 <button (click)="openUserInfo()">
                     <mat-icon>keyboard_arrow_down</mat-icon>
