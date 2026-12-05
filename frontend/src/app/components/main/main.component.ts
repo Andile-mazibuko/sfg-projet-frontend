@@ -36,8 +36,8 @@ export class MainComponent implements OnInit {
 
 
 
-  logOut(router: Router): void {
-    this.authService.logout(router);
+  logOut(): void {
+    this.authService.logout(this.router);
   }
 
   navigateTo(route: string): void {
