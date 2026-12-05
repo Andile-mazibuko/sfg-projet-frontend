@@ -95,7 +95,7 @@ export class DashboardComponent implements OnInit {
   }
 
   openUserInfo(): void{
-    this.dialog.open(UserComponent,{ height: "35%",width: '16%',position:{top: "calc(7vh + 5px)",right: "1%"}})
+    this.dialog.open(UserComponent,{ height: "26%",width: '13%',position:{top: "calc(7vh + 5px)",right: "1%"}})
   }
   updateSampleData(): void {
     const processedDocsCount = this.userDocuments?.filter(doc => doc.status?.toUpperCase() === 'PROCESSED').length || 0;

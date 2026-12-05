@@ -6,17 +6,16 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        flex-direction: column;
-        padding: 10px;
-        height: 30%;
+        padding: 20px;
+        height: 10%;
         margin-top: 10px;
         gap: 10px;
         .img-container{
-            width: 60px;
-            height: 60px;
-            border-radius: 40px;
+            width: 40px;
+            height: 40px;
+            border-radius: 30px;
             // background-color: #007780;
-            border: 3px solid #007780;
+            border: 2px solid #007780;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -27,6 +26,86 @@
                 font-weight: bold;
             }
         }
+        .user-info{
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - 60px);
+            .name{
+                width: 100%;
+                font-weight: bold;
+                font-size: medium;
+            }
+            .email{
+                font-size: small;
+                color: var(--text-secondary);
+            }
+        }
+    }
+
+    .bottom {
+        width: 100%;
+        margin-top: 10px;
+        button {
+            padding-left: 15px;
+            width: 100%;
+            height: 30px;
+            // border-radius: 10px;
+            background-color: var(--primary);
+            color: var(--text-primary);
+            font-weight: bold;
+            font-size: medium;
+            display: flex;
+            align-items: center;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            mat-icon {
+                font-size: 20px;
+                margin-right: 10px;
+            }
+
+            
+        }
+        span {
+            margin-left: 5px;
+            font-weight: 400;
+            font-size: 15px;
+            width: 100%;
+            display: flex;
+            align-items: baseline;
+        }   
+
     }
 }
 
+mat-divider{
+    width: 80%;
+    margin: 20px auto;
+}
+
+.logout{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    button {
+        // padding-left: 15px;
+        width: 80%;
+        height: 30px;
+        border-radius: 5px;
+        background-color: rgba(255, 215, 215, 0.685);
+        color: rgb(163, 0, 0) !important;
+        font-weight: bold;
+        font-size: medium;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        color: var(--text-secondary);
+        mat-icon {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+        cursor: pointer;
+    }
+}
