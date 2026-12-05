@@ -6,7 +6,30 @@
     </div>
   </div>
 
-  <mat-divider></mat-divider>
+  <!-- <mat-divider></mat-divider> -->
+
+  <div *ngIf="isFullScreen" class="doc-controls">
+        <div class="search-container">
+            <mat-icon>search</mat-icon>
+            <input type="text" placeholder="Search documents..." (input)="filterDocuments($event)" />
+        </div>
+        <select
+            class="status-filter"
+            aria-label="Filter by status"
+            [value]="selectedStatus"
+            (change)="filterByStatus($event)"
+        >
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="completed">Completed</option>
+            <option value="failed">Failed</option>
+        </select>
+        <button type="button" class="sort-button" (click)="toggleSortOrder()">
+            <mat-icon>{{ sortNewestFirst ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
+            {{ sortNewestFirst ? 'Newest first' : 'Oldest first' }}
+        </button>
+  </div>
 
   <div class="documents">
     <div
@@ -44,14 +67,7 @@
               >smart_toy</mat-icon
             >
           </button>
-          <button
-            *ngIf="isFullScreen && activeDoc?.document?.id !== doc.id"
-            (click)="$event.stopPropagation(); activateDocument(doc)"
-            class="active-btn"
-            [style.width]="isFullScreen ? '100px' : '30px'"
-          >
-            Set As Active
-          </button>
+
           <button
             (click)="$event.stopPropagation(); openPdf(doc.id)"
             [style.width]="isFullScreen ? '40px' : '30px'"

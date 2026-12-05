@@ -1,5 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -20,19 +28,30 @@ import { ConfirmActionComponent } from '../confirm-action/confirm-action.compone
   templateUrl: './documents.component.html',
   styleUrl: './documents.component.scss',
 })
-export class DocumentsComponent implements OnInit {
+export class DocumentsComponent implements OnChanges, OnInit {
   user: User | null = null;
   @Input() documents!: DocumentResponse[];
   @Input() isFullScreen!: boolean
   @Input() activeDoc: any = JSON.parse(sessionStorage.getItem("active-doc") || "null")
   @Output() activeDocChange = new EventEmitter<any>();
   isProcessingFailed: boolean = false
+  sortNewestFirst = true;
+  selectedStatus = 'all';
+  private allDocuments: DocumentResponse[] = [];
+  private searchTerm = '';
   constructor(
     private docService: DocService,
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
     private sharedService: SharedService
   ) {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['documents'] && this.documents) {
+      this.allDocuments = [...this.documents];
+      this.applyFilters();
+    }
+  }
 
   ngOnInit(): void {
     this.user = this.sharedService.getUserFromSession();
@@ -43,7 +62,8 @@ export class DocumentsComponent implements OnInit {
     if(this.isFullScreen == undefined){
       this.isFullScreen = true;
     }
-    this.docService.sortDocuments(this.documents)
+    this.allDocuments = [...this.documents];
+    this.applyFilters();
     
   }
 
@@ -82,7 +102,8 @@ export class DocumentsComponent implements OnInit {
     this.docService.repocessFailedDoc(doc_id).subscribe((failedDoc: DocumentResponse)=>{
       // update user documents
       this.docService.getUserDocuments(this.user!.id!).subscribe((data: DocumentResponse[]) => {
-        this.documents = data
+        this.allDocuments = data;
+        this.applyFilters();
         sessionStorage.setItem("documents", JSON.stringify(data))
       })
 
@@ -113,14 +134,52 @@ export class DocumentsComponent implements OnInit {
         this.docService.deleteDoc(doc.id).subscribe((data: boolean) => {
           if(data){
             this.snackBar.open("Document Deleted", "close", { verticalPosition: 'top'})
-            this.documents = [...this.documents.filter((dc: DocumentResponse) => dc.id !== doc.id)]
-            
-            sessionStorage.setItem("documents", JSON.stringify(this.documents))
+            this.allDocuments = this.allDocuments.filter((dc: DocumentResponse) => dc.id !== doc.id);
+            this.applyFilters();
+            sessionStorage.setItem("documents", JSON.stringify(this.allDocuments))
             return;
           }
           this.snackBar.open("Document not found", "close", { verticalPosition: 'top'})
         })
       }
     })
+  }
+
+  filterDocuments(event: Event): void {
+    if (event.target instanceof HTMLInputElement) {
+      this.searchTerm = event.target.value.trim().toLowerCase();
+      this.applyFilters();
+    }
+  }
+
+  filterByStatus(event: Event): void {
+    if (event.target instanceof HTMLSelectElement) {
+      this.selectedStatus = event.target.value;
+      this.applyFilters();
+    }
+  }
+
+  toggleSortOrder(): void {
+    this.sortNewestFirst = !this.sortNewestFirst;
+    this.applyFilters();
+  }
+
+  private applyFilters(): void {
+    const filteredDocuments = this.allDocuments.filter(doc => {
+      const matchesSearch = doc.fileName.toLowerCase().includes(this.searchTerm);
+      const matchesStatus =
+        this.selectedStatus === 'all' ||
+        this.normalizeStatus(doc.status) === this.selectedStatus;
+      return matchesSearch && matchesStatus;
+    });
+    const sortedDocuments = this.docService.sortDocuments(filteredDocuments);
+    this.documents = this.sortNewestFirst
+      ? sortedDocuments
+      : sortedDocuments.reverse();
+  }
+
+  private normalizeStatus(status: string): string {
+    const normalized = status.trim().toLowerCase();
+    return normalized === 'processed' ? 'completed' : normalized;
   }
 }
