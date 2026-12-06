@@ -1,28 +1,42 @@
-<div *ngIf="isFullScreen" class="title-area">
-  <div class="title-cont">
-    <h1>User Stories</h1>
-    <p>Review the user stories generated from your active document.</p>
+<div class="cont">
+  <div *ngIf="isFullScreen" class="title-area">
+    <div class="title-cont">
+      <h1>User Stories</h1>
+      <p>Review the user stories generated from your active document.</p>
+    </div>
+    <div class="prof-container">
+      <app-profile-container></app-profile-container>
+    </div>
   </div>
-</div>
 
-<div class="us-containter">
-  <mat-expansion-panel 
-  *ngFor="let item of activeDocSprints; let i = index"
-  [expanded]="i === 0"
-  (opened)="panelOpenState.set(true)" 
-  (closed)="panelOpenState.set(false)">
-    <mat-expansion-panel-header>
-      <mat-panel-title> {{item.name}} </mat-panel-title>
-    </mat-expansion-panel-header>
-    <div class="contain-stories">
+  <div class="us-containter">
+    <mat-expansion-panel
+      *ngFor="let item of activeDocSprints; let i = index"
+      [expanded]="i === 0"
+      (opened)="panelOpenState.set(true)"
+      (closed)="panelOpenState.set(false)"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title> {{ item.name }} </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="contain-stories">
         <div *ngFor="let item of item.stories" class="story">
-        <mat-divider></mat-divider>
-        <div class="sum-line"><h2>role: </h2>  <p>  {{item.role}}</p></div>
-        <div class="sum-line"><h2>Feature: </h2><p>{{item.feature}}</p></div>
-        <div class="sum-line"><h2>User Story: </h2><p>{{item.userStory}}</p></div>
-        <mat-divider></mat-divider>
-    </div>
-    </div>
-    
-  </mat-expansion-panel>
+          <mat-divider></mat-divider>
+          <div class="sum-line">
+            <h2>role:</h2>
+            <p>{{ item.role }}</p>
+          </div>
+          <div class="sum-line">
+            <h2>Feature:</h2>
+            <p>{{ item.feature }}</p>
+          </div>
+          <div class="sum-line">
+            <h2>User Story:</h2>
+            <p>{{ item.userStory }}</p>
+          </div>
+          <mat-divider></mat-divider>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </div>
 </div>

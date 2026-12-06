@@ -1,6 +1,6 @@
 * {
   color: var(--text) !important;
-  background-color: var(--bg) !important;
+  // background-color: var(--bg) !important;
 }
 
 .us-containter {
@@ -13,7 +13,7 @@
   mat-expansion-panel {
     width: 90%;
     margin: auto;
-    
+     background-color: var(--bg) !important;
     .contain-stories {
       padding: 10px;
       border-radius: 10px;

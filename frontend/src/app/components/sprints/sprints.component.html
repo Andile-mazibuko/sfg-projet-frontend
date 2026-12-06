@@ -1,48 +1,60 @@
-
-<div *ngIf="isFullScreen" class="title-area">
-  <div class="title-cont">
-    <h1>Sprints</h1>
-    <p>Organize work into sprints and track story progress.</p>
-  </div>
-  <div class="prof-container">
-        <app-profile-container></app-profile-container>
+<div class="cont">
+  <div *ngIf="isFullScreen" class="title-area">
+    <div class="title-cont">
+      <h1>Sprints</h1>
+      <p>Organize work into sprints and track story progress.</p>
     </div>
-</div>
+    <div class="prof-container">
+      <app-profile-container></app-profile-container>
+    </div>
+  </div>
 
-<div *ngIf="isFullScreen" class="top-area">
-  <button mat-raised-button (click)="addNewSprint()"><mat-icon>add</mat-icon> Add sprint</button>
-</div>
-<div *ngIf="!isEmpty" class="sprints-container">
-  <div class="sprints">
-    <div class="sprint" *ngFor="let sprint of activeDocSprints?.sprints">
-      
-     <div class="top-area">
-        <h1 [style.fontSize]="isFullScreen ? '13px': '10px'"> {{sprint.name}} </h1>
-        <div class="sprint-count" [style.fontSize]="isFullScreen ? '12px': '8px'" [ngClass]="getPriorityClass(sprint.priority)">
-          {{ sprint.priority}}
+  <div *ngIf="isFullScreen" class="top-area">
+    <button mat-raised-button (click)="addNewSprint()">
+      <mat-icon>add</mat-icon> Add sprint
+    </button>
+  </div>
+  <div *ngIf="!isEmpty" class="sprints-container">
+    <div class="sprints">
+      <div class="sprint" *ngFor="let sprint of activeDocSprints?.sprints">
+        <div class="top-area">
+          <h1 [style.fontSize]="isFullScreen ? '13px' : '10px'">
+            {{ sprint.name }}
+          </h1>
+          <div
+            class="sprint-count"
+            [style.fontSize]="isFullScreen ? '12px' : '8px'"
+            [ngClass]="getPriorityClass(sprint.priority)"
+          >
+            {{ sprint.priority }}
+          </div>
         </div>
-      </div>
 
-      <div class="sp" *ngFor="let story of sprint.stories">
-        <div [style.fontSize]="isFullScreen ? '20px': '15px'" class="prio">
+        <div class="sp" *ngFor="let story of sprint.stories">
+          <div [style.fontSize]="isFullScreen ? '20px' : '15px'" class="prio">
             {{ story.feature?.charAt(0) }}
-        </div>
-        <div class="sp-info">
-            <h2 [style.fontSize]="isFullScreen ? '14px': '11px'">{{ story.feature }}</h2>
+          </div>
+          <div class="sp-info">
+            <h2 [style.fontSize]="isFullScreen ? '14px' : '11px'">
+              {{ story.feature }}
+            </h2>
             <div class="icon-info">
-                <mat-icon [style.fontSize]="isFullScreen ? '14px': '11px'">auto_stories</mat-icon>
+              <mat-icon [style.fontSize]="isFullScreen ? '14px' : '11px'"
+                >auto_stories</mat-icon
+              >
             </div>
-            
+          </div>
         </div>
-      </div>
-      <div *ngIf="isFullScreen" class="sp">
-        <button class="cancel" (click)="addNewFeature(sprint.id)" mat-button > <mat-icon>add</mat-icon>add new</button>
+        <div *ngIf="isFullScreen" class="sp">
+          <button class="cancel" (click)="addNewFeature(sprint.id)" mat-button>
+            <mat-icon>add</mat-icon>add new
+          </button>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-
- <div *ngIf="isEmpty" class="sprints-container">
+  <div *ngIf="isEmpty" class="sprints-container">
     <h2>No projects Found</h2>
+  </div>
 </div>

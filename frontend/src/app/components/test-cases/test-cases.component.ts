@@ -3,10 +3,11 @@ import {MatCardModule} from '@angular/material/card';
 import { CommonModule } from '@angular/common';
 import { DocumentResponse, TestCase } from '../../models/document';
 import { MatDivider } from "@angular/material/divider";
+import { ProfileContainerComponent } from '../profile-container/profile-container.component';
 @Component({
   selector: 'app-test-cases',
   standalone: true,
-  imports: [MatCardModule, CommonModule, MatDivider],
+  imports: [MatCardModule, CommonModule, MatDivider, ProfileContainerComponent],
   templateUrl: './test-cases.component.html',
   styleUrl: './test-cases.component.scss'
 })
