@@ -7,10 +7,11 @@ import { AddNewSprintComponent } from '../add-new-sprint/add-new-sprint.componen
 import { Sprint, UserStory } from '../../models/document';
 import { DocService } from '../../services/doc.service';
 import { AddFeatureComponent } from '../add-feature/add-feature.component';
+import { ProfileContainerComponent } from '../profile-container/profile-container.component';
 @Component({
   selector: 'app-sprints',
   standalone: true,
-  imports: [MatButtonModule, MatIconModule, CommonModule, MatDialogModule],
+  imports: [MatButtonModule, MatIconModule, CommonModule, MatDialogModule, ProfileContainerComponent],
   templateUrl: './sprints.component.html',
   styleUrl: './sprints.component.scss',
 })

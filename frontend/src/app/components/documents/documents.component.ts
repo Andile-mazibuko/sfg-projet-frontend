@@ -20,11 +20,12 @@ import { User } from '../../models/user';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ConfirmActionComponent } from '../confirm-action/confirm-action.component';
+import { ProfileContainerComponent } from '../profile-container/profile-container.component';
 
 @Component({
   selector: 'app-documents',
   standalone: true,
-  imports: [MatButtonModule, MatDividerModule, MatIconModule, CommonModule,MatProgressSpinnerModule],
+  imports: [MatButtonModule, MatDividerModule, MatIconModule, CommonModule, MatProgressSpinnerModule, ProfileContainerComponent],
   templateUrl: './documents.component.html',
   styleUrl: './documents.component.scss',
 })

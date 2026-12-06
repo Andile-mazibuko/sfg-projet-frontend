@@ -1,0 +1,75 @@
+
+
+.profile {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-end;
+
+    .icons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      width: 30%;
+      overflow: visible !important;
+
+      .notifications {
+        background-color: var(--bg);
+        padding: 5px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        overflow: visible !important;
+        cursor: pointer;
+        color: var(--text);
+      }
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 80%;
+      gap: 5px;
+      height: 40px;
+      .credentials {
+        height: 40px;
+        display: block;
+        padding: 5px !important;
+        span {
+          padding: 0 !important;
+          margin: 0 !important;
+          font-weight: bold;
+          height: 40px;
+
+          display: flex;
+          align-items: flex-end;
+          height: 20px;
+        }
+      }
+
+      .image-container {
+        width: 40px;
+        height: 40px;
+        border-radius: 5px;
+        background-color: #007780;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-weight: bold;
+        span {
+          color: #fff !important;
+        }
+      }
+
+      button {
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--text);
+        width: 30px !important;
+      }
+    }
+  }

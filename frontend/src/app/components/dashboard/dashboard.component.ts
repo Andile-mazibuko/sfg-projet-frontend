@@ -18,6 +18,7 @@ import { SharedService } from '../../services/shared.service';
 import { UserComponent } from '../user/user.component';
 import { MatDialog } from '@angular/material/dialog';
 import {MatBadgeModule} from '@angular/material/badge';
+import { ProfileContainerComponent } from '../profile-container/profile-container.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -32,8 +33,9 @@ import {MatBadgeModule} from '@angular/material/badge';
     DocumentsComponent,
     SprintsComponent,
     UserstoriesComponent,
-    TestCasesComponent, 
-    MatBadgeModule
+    TestCasesComponent,
+    MatBadgeModule,
+    ProfileContainerComponent
 ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
@@ -57,8 +59,6 @@ export class DashboardComponent implements OnInit {
   constructor(
     private snackBar: MatSnackBar,
     private docService: DocService,
-    private themeService: ThemeService, 
-    private dialog: MatDialog,
     public sharedService: SharedService
   ) {}
 
@@ -77,19 +77,7 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  get displayName(): string {
-    return this.user?.userName || this.user?.fullName || this.user?.email || 'User';
-  }
-  toggleTheme(): void {
-    const nextTheme = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', nextTheme);
-    this.theme = nextTheme;
-    this.themeService.toggleTheme();
-  }
 
-  openUserInfo(): void{
-    this.dialog.open(UserComponent,{ height: "26%",width: '15%',position:{top: "calc(7vh + 5px)",right: "1%"}})
-  }
   updateSampleData(): void {
     const processedDocsCount = this.userDocuments?.filter(doc => doc.status?.toUpperCase() === 'PROCESSED').length || 0;
       const sprintCount = this.activeDoc?.sprints?.length || 0;
