@@ -5,17 +5,22 @@ import { Injectable } from '@angular/core';
 })
 export class ThemeService {
 
-  toggleTheme(): void{
-    const theme = localStorage.getItem('theme');
+  applyTheme(): void {
+    document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
+  }
 
-    if(theme){
-      if(theme == 'dark'){
-        document.body.classList.add('dark')
-      }
-      else{
-         document.body.classList.remove('dark')
-      }
+  saveThemeToLocalStorage(theme: 'light' | 'dark'): void {
+    localStorage.setItem('theme', theme);
+  }
 
-    }
+  setTheme(theme: 'light' | 'dark'): void {
+    this.saveThemeToLocalStorage(theme);
+    this.applyTheme();
+  }
+
+  toggleTheme(): 'light' | 'dark' {
+    const nextTheme = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
+    this.setTheme(nextTheme);
+    return nextTheme;
   }
 }

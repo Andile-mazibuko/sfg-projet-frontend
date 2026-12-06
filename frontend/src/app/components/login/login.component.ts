@@ -40,7 +40,7 @@ export class LoginComponent implements OnInit {
 
   constructor(private auth: AuthService, private snackBar : MatSnackBar, private router: Router, private themeService: ThemeService) { }
   ngOnInit(): void {
-    this.themeService.toggleTheme();
+    this.themeService.applyTheme();
     this.logInformGroup = new FormGroup({
       email: new FormControl('', [Validators.required,Validators.email]),
       password: new FormControl('', Validators.required),

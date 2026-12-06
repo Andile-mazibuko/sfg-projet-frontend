@@ -18,7 +18,12 @@
         </button>
         <button>
             <mat-icon>bedtime</mat-icon> <span>Dark mode</span>
-            <p><mat-slide-toggle></mat-slide-toggle></p>
+            <p>
+                <mat-slide-toggle 
+                    [checked]="isThemeDark" 
+                    (change)="toggleTheme($event)">
+                </mat-slide-toggle>
+            </p>
         </button>
     </div>
 

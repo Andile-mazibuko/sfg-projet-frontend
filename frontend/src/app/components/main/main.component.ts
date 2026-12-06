@@ -30,7 +30,7 @@ export class MainComponent implements OnInit {
 
   constructor(private router: Router, private authService: AuthService, private themeService: ThemeService) { }
   ngOnInit(): void {
-    this.themeService.toggleTheme();
+    this.themeService.applyTheme();
     
   }
 

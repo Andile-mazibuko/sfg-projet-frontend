@@ -23,7 +23,7 @@ export class ProfileContainerComponent implements OnInit {
 
   constructor(
     private themeService: ThemeService, 
-    private sharedService: SharedService, 
+    public readonly sharedService: SharedService, 
     private dialog: MatDialog
   ) {}
 
@@ -32,14 +32,13 @@ export class ProfileContainerComponent implements OnInit {
   }
 
   toggleTheme(): void {
-    const nextTheme =
-      localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', nextTheme);
-    this.theme = nextTheme;
-    this.themeService.toggleTheme();
+    this.theme = this.themeService.toggleTheme();
   }
   openUserInfo(): void{
-    this.dialog.open(UserComponent,{ height: "26%",width: '15%',position:{top: "calc(7vh + 5px)",right: "1%"}})
+    const dialogRef = this.dialog.open(UserComponent,{ height: "26%",width: '15%',position:{top: "calc(7vh + 5px)",right: "1%"}})
+    dialogRef.afterClosed().subscribe(() => {
+      this.theme = localStorage.getItem('theme') || 'light';
+    });
   }
 
   openNotificationsInfo(): void{
