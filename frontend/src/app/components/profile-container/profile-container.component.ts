@@ -8,6 +8,7 @@ import { SharedService } from '../../services/shared.service';
 import { UserComponent } from '../user/user.component';
 import { MatDialog } from '@angular/material/dialog';
 import {MatBadgeModule} from '@angular/material/badge';
+import { NotificationsComponent } from '../notifications/notifications.component';
 
 @Component({
   selector: 'app-profile-container',
@@ -38,8 +39,12 @@ export class ProfileContainerComponent implements OnInit {
     this.themeService.toggleTheme();
   }
   openUserInfo(): void{
-      this.dialog.open(UserComponent,{ height: "26%",width: '15%',position:{top: "calc(7vh + 5px)",right: "1%"}})
-    }
+    this.dialog.open(UserComponent,{ height: "26%",width: '15%',position:{top: "calc(7vh + 5px)",right: "1%"}})
+  }
+
+  openNotificationsInfo(): void{
+    this.dialog.open(NotificationsComponent,{ height: "70%",width: '16%',position:{top: "calc(7vh + 5px)",right: "1%"}})
+  }
 
   get displayName(): string {
     return this.user?.userName || this.user?.fullName || this.user?.email || 'User';
